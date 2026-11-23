@@ -347,14 +347,18 @@ def tag_item(item, rules):
 
 
 def load_previous():
-    """Articles of the previous published run, grouped by source id."""
+    """Articles of the previous published run."""
     try:
-        prev = json.loads(download(PREVIOUS_URL))
+        return json.loads(download(PREVIOUS_URL)).get("items", [])
     except Exception as e:  # noqa: BLE001
         print("no previous feeds.json:", e)
-        return {}
+        return []
+
+
+def recent_by_source(prev_items):
+    """The previous run's articles that are recent enough to reuse, grouped by source id."""
     by_src, now = {}, time.time()
-    for i in prev.get("items", []):
+    for i in prev_items:
         if i.get("date") and now - i["date"] > PREVIOUS_MAX_AGE:
             continue
         i["tags"] = set(i.get("tags", []))
@@ -366,7 +370,15 @@ def main():
     cfg = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     with ThreadPoolExecutor(max_workers=8) as ex:
         results = list(ex.map(collect, cfg["sources"]))
-    previous = load_previous() if any(not st["ok"] for _, st, _ in results) else {}
+    undated = [i for _, _, its in results for i in its if not i["date"]]
+    prev_items = load_previous() if undated or any(not st["ok"] for _, st, _ in results) else []
+    previous = recent_by_source(prev_items)
+    # Some feeds (e.g. formula1.com) give no dates: use the time an article was first seen,
+    # kept from run to run through the published feeds.json.
+    first_seen = {i["link"]: i["date"] for i in prev_items if i.get("date")}
+    now = int(time.time())
+    for i in undated:
+        i["date"] = first_seen.get(i["link"], now)
     cat_of = {s["id"]: s["cat"] for s in cfg["sources"]}
     match_of = {s["id"] for s in cfg["sources"] if s.get("match")}
     tab_rx = {c["id"]: re.compile("|".join(keyword_pattern(k) for k in c["kw"])) for c in cfg["categories"] if c.get("kw")}

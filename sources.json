@@ -27,6 +27,8 @@
        "re": ["(?<!\\d)(?:[4-9]\\d|1[0-4]\\d):(?:[4-9]\\d|1[0-4]\\d)(?!\\d)"]},
       {"id": "tennis", "name": "טניס", "url": ["tennis"],
        "kw": ["טניס*", "טניסאי*", "טניסאית*", "וימבלדון", "ווימבלדון", "רולאן גארוס", "אליפות אוסטרליה הפתוחה", "אליפות ארה\"ב הפתוחה", "ATP", "WTA", "אלקראס", "סינר", "ג'וקוביץ'", "נדאל", "פדרר", "סבלנקה", "שוויונטק", "גביע דייוויס", "גביע בילי ג'ין קינג", "גמר הסבב"]},
+      {"id": "formula", "name": "פורמולה 1", "url": ["formula1", "/f1/", "formula-1"],
+       "kw": ["פורמולה*", "F1", "גרנד פרי", "הגרנד פרי", "ורסטפן", "המילטון", "לקלר", "נוריס", "פיאסטרי", "סטרול", "אנטונלי", "שומאכר", "מקלארן", "פרארי", "פול פוזישן", "מירוץ מכוניות", "מירוצי מכוניות", "מרוץ מכוניות", "מרוצי מכוניות", "ספורט מוטורי", "נהג פורמולה", "אליפות הנהגים", "אליפות היצרנים", "FIA"]},
       {"id": "other", "name": "ספורט אחר"}
     ]},
     {"id": "economy", "name": "כלכלה", "subs": [
@@ -136,6 +138,9 @@
        {"tags": ["basketball"], "url": "https://rss.walla.co.il/feed/151"},
        {"tags": ["tennis"],     "url": "https://rss.walla.co.il/feed/152"}
      ]},
+    {"id": "f1",          "name": "Formula 1",   "cat": "sport",   "url": "https://www.formula1.com/en/latest/all.xml",          "fallback": "", "lang": "en", "tags": ["formula"], "max": 15},
+    {"id": "bbc-f1",      "name": "BBC F1",      "cat": "sport",   "url": "https://feeds.bbci.co.uk/sport/formula1/rss.xml",     "fallback": "", "lang": "en", "tags": ["formula"], "max": 15},
+    {"id": "motorsport-f1", "name": "Motorsport.com", "cat": "sport", "url": "https://www.motorsport.com/rss/f1/news/",       "fallback": "", "lang": "en", "tags": ["formula"], "max": 15},
 
     {"id": "calcalist",   "name": "כלכליסט",     "cat": "economy", "url": "", "fallback": "calcalist.co.il"},
     {"id": "globes",      "name": "גלובס",       "cat": "economy", "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2", "fallback": "globes.co.il",
