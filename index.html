@@ -159,8 +159,13 @@
   }, store.get("settings", {}));
   if (!S.subs || typeof S.subs !== "object") S.subs = {};
   if (!S.chip || typeof S.chip !== "object") S.chip = {};
-  // every launch starts on the news tab, showing all sources and all topics
-  S.tab = "news"; S.chip.news = "all"; S.subs.news = [];
+  // every launch starts on the news tab, showing all sources and all topics;
+  // a reload (pull-to-refresh) keeps the tab and filters the user was on
+  const isReload = (() => {
+    try { const n = performance.getEntriesByType("navigation")[0]; return n ? n.type === "reload" : performance.navigation.type === 1; }
+    catch { return false; }
+  })();
+  if (!isReload) { S.tab = "news"; S.chip.news = "all"; S.subs.news = []; }
   let saved = store.get("saved", []);           // array of item objects
   const save = () => store.set("settings", S);
 
