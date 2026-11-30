@@ -249,7 +249,9 @@
     const ids = (S.subs[tab] || []).filter(id => all.some(x => x.id === id));
     return ids.length && ids.length < all.length ? ids : null;
   }
-  function renderTabs() {
+  // animate: glide to the selected tab (the user picked it); otherwise jump there at once, so
+  // redraws on start, reload or a data refresh never leave the bar half-scrolled
+  function renderTabs(animate) {
     const nav = $("tabs");
     const keep = nav.scrollLeft;   // re-rendering would reset the bar's scroll, which makes it jump
     const open = !$("subMenu").hidden;
@@ -266,7 +268,7 @@
     const b = nav.querySelector('[aria-selected="true"]');
     if (b) {
       const nr = nav.getBoundingClientRect(), br = b.getBoundingClientRect();
-      nav.scrollTo({ left: keep + (br.left + br.width / 2) - (nr.left + nr.width / 2), behavior: "smooth" });
+      nav.scrollTo({ left: keep + (br.left + br.width / 2) - (nr.left + nr.width / 2), behavior: animate ? "smooth" : "instant" });
     }
   }
   function renderMenu() {
@@ -282,7 +284,7 @@
   function openMenu(on) {
     $("subMenu").hidden = !on;
     if (on) renderMenu();
-    renderTabs();
+    renderTabs(true);
   }
   function catSources() {
     return (DATA?.sources || []).filter(s => s.cat === S.tab && !S.disabled.includes(s.id) && s.ok);
@@ -363,7 +365,7 @@
   function renderUpdated() {
     $("updated").textContent = DATA?.updated ? "· " + new Date(DATA.updated * 1000).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" }) : "";
   }
-  function renderAll() { if (!$("subMenu").hidden) renderMenu(); renderTabs(); renderChips(); renderList(); renderUpdated(); }
+  function renderAll(animate) { if (!$("subMenu").hidden) renderMenu(); renderTabs(animate); renderChips(); renderList(); renderUpdated(); }
 
   // ---------- events ----------
   $("tabs").addEventListener("click", e => {
@@ -378,7 +380,7 @@
     S.tab = id; shown = 60; save();
     if (query) { query = ""; $("q").value = ""; $("searchBox").classList.remove("open"); }
     $("subMenu").hidden = !wantMenu;
-    renderAll(); scrollTo({ top: 0 });
+    renderAll(true); scrollTo({ top: 0 });
   }
 
   // swiping the page sideways moves between tabs. The tabs run right to left (RTL),
@@ -442,7 +444,7 @@
       cur.has(id) ? cur.delete(id) : cur.add(id);
       S.subs[S.tab] = [...cur];
     }
-    shown = 60; save(); renderMenu(); renderTabs(); renderList(); scrollTo({ top: 0 });
+    shown = 60; save(); renderMenu(); renderTabs(true); renderList(); scrollTo({ top: 0 });
   });
   // a tap outside the menu and the tabs closes the menu
   document.addEventListener("click", e => {
