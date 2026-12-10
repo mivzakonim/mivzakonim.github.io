@@ -102,7 +102,8 @@
        {"tags": ["world"],    "url": "https://rcs.mako.co.il/rss/news-world.xml"},
        {"tags": ["law"],      "url": "https://rcs.mako.co.il/rss/news-law.xml"}
      ]},
-    {"id": "israelhayom", "name": "ישראל היום",  "cat": "news",    "url": "https://www.israelhayom.co.il/rss.xml",               "fallback": "israelhayom.co.il/news",
+    {"id": "c14-news",    "name": "ערוץ 14",     "cat": "news",    "url": "https://www.c14.co.il/news-sitemap.xml",              "fallback": "c14.co.il"},
+    {"id": "israelhayom","name": "ישראל היום",  "cat": "news",    "url": "https://www.israelhayom.co.il/rss.xml",               "fallback": "israelhayom.co.il/news",
      "only": ["israelhayom.co.il/news/"]},
 
     {"id": "ims",         "name": "השירות המטאורולוגי", "cat": "weather", "url": "https://ims.gov.il/sites/default/files/ims_data/rss/forecast_country/rssForecastCountry_he.xml",
