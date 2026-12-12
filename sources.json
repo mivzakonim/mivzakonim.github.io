@@ -178,7 +178,7 @@
     {"id": "yahoo-top",   "name": "Yahoo News",        "cat": "world", "url": "https://news.yahoo.com/rss/topstories", "fallback": "", "lang": "en"},
     {"id": "blick",       "name": "Blick",             "cat": "world", "url": "https://www.blick.ch/rss.xml", "fallback": "blick.ch", "lang": "de"},
 
-    {"id": "toi-live",    "name": "Times of Israel",   "cat": "flash",   "ui": "en", "lang": "en", "url": "https://www.timesofisrael.com/feed/?post_type=liveblog_entry", "fallback": ""},
+    {"id": "toi-live",    "name": "Times of Israel",   "cat": "flash",   "ui": "en", "lang": "en", "url": "https://www.timesofisrael.com/feed/?post_type=liveblog_entry", "fallback": "timesofisrael.com/liveblog_entry"},
     {"id": "toi-news",    "name": "Times of Israel",   "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.timesofisrael.com/feed/", "fallback": "timesofisrael.com",
      "feeds": [
        {"tags": [], "url": "https://www.timesofisrael.com/israel-inside/feed/"},
@@ -196,7 +196,6 @@
     {"id": "jns",         "name": "JNS",               "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.jns.org/feed/", "fallback": "jns.org"},
     {"id": "jpost-sport", "name": "Jerusalem Post",    "cat": "sport",   "ui": "en", "lang": "en", "url": "https://www.jpost.com/rss/rssfeedssports.aspx", "fallback": ""},
     {"id": "globes-en",   "name": "Globes",            "cat": "economy", "ui": "en", "lang": "en", "url": "https://en.globes.co.il/WebService/Rss/RssFeeder.asmx/FeederNode?iID=1725", "fallback": "en.globes.co.il"},
-    {"id": "toi-tech",    "name": "Times of Israel",   "cat": "tech",    "ui": "en", "lang": "en", "url": "https://www.timesofisrael.com/tech-israel/feed/", "fallback": ""},
     {"id": "ctech",       "name": "CTech",             "cat": "tech",    "ui": "en", "lang": "en", "url": "", "fallback": "calcalistech.com"},
     {"id": "jpost-culture", "name": "Jerusalem Post",  "cat": "culture", "ui": "en", "lang": "en", "url": "https://www.jpost.com/rss/rssfeedsculture.aspx", "fallback": ""}
   ]
