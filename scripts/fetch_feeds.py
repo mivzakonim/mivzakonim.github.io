@@ -226,13 +226,15 @@ def parse_feed(data):
     return [i for i in items if i["title"] and i["link"]]
 
 
-def fetch_feed(attempts, only=None, limit=MAX_PER_SOURCE):
+def fetch_feed(attempts, only=None, limit=MAX_PER_SOURCE, fresh_hours=None):
     """Try each (via, url) in turn; return (via, items) or raise the last error.
 
     only: for a site-wide feed, keep just links containing one of these, e.g. ".../news/".
+    fresh_hours: a feed whose newest article is older than this counts as stale, and the next
+    attempt is tried (e.g. ynetnews' own feed, with pictures, sometimes stops updating for days).
     """
     err = "empty"
-    for via, url in attempts:
+    for n, (via, url) in enumerate(attempts):
         try:
             items = parse_feed(download(url))
             if only:
@@ -247,6 +249,10 @@ def fetch_feed(attempts, only=None, limit=MAX_PER_SOURCE):
                     i["desc"] = ""
                 items = [i for i in items if i["title"] and not i["title"].startswith(("-", "–"))]
             items.sort(key=lambda i: i["date"] or 0, reverse=True)
+            last = n == len(attempts) - 1
+            if fresh_hours and not last and items[0]["date"] and time.time() - items[0]["date"] > fresh_hours * 3600:
+                err = "stale"
+                continue
             return via, items[:limit]
         except Exception as e:  # noqa: BLE001
             err = f"{type(e).__name__}: {e}"[:200]
@@ -268,7 +274,7 @@ def collect(src):
             kept.setdefault("tags", set()).update(tags)
 
     try:
-        via, items = fetch_feed(attempts, src.get("only"), src.get("max", MAX_PER_SOURCE))
+        via, items = fetch_feed(attempts, src.get("only"), src.get("max", MAX_PER_SOURCE), src.get("fresh_hours"))
         add(items, src.get("tags", []) if via == "rss" else [])
     except Exception as e:  # noqa: BLE001
         err = str(e)
