@@ -226,12 +226,13 @@ def parse_feed(data):
     return [i for i in items if i["title"] and i["link"]]
 
 
-def fetch_feed(attempts, only=None, limit=MAX_PER_SOURCE, fresh_hours=None):
+def fetch_feed(attempts, only=None, limit=MAX_PER_SOURCE, fresh_hours=None, skipped=None):
     """Try each (via, url) in turn; return (via, items) or raise the last error.
 
     only: for a site-wide feed, keep just links containing one of these, e.g. ".../news/".
     fresh_hours: a feed whose newest article is older than this counts as stale, and the next
     attempt is tried (e.g. ynetnews' own feed, with pictures, sometimes stops updating for days).
+    skipped: a list that gets "via: reason" for each attempt that failed before the one used.
     """
     err = "empty"
     for n, (via, url) in enumerate(attempts):
@@ -241,6 +242,8 @@ def fetch_feed(attempts, only=None, limit=MAX_PER_SOURCE, fresh_hours=None):
                 items = [i for i in items if any(o in i["link"] for o in only)]
             if not items:
                 err = "empty"
+                if skipped is not None:
+                    skipped.append(f"{via}: {err}")
                 continue
             if via == "google":
                 for i in items:
@@ -252,10 +255,14 @@ def fetch_feed(attempts, only=None, limit=MAX_PER_SOURCE, fresh_hours=None):
             last = n == len(attempts) - 1
             if fresh_hours and not last and items[0]["date"] and time.time() - items[0]["date"] > fresh_hours * 3600:
                 err = "stale"
+                if skipped is not None:
+                    skipped.append(f"{via}: {err}")
                 continue
             return via, items[:limit]
         except Exception as e:  # noqa: BLE001
             err = f"{type(e).__name__}: {e}"[:200]
+            if skipped is not None:
+                skipped.append(f"{via}: {err}")
     raise RuntimeError(err)
 
 
@@ -276,7 +283,7 @@ def collect(src):
         attempts.append(("rss", src["url"]))
     if src.get("fallback"):
         attempts.append(("google", google_news_url(src["fallback"], src.get("lang", "he"))))
-    by_link, via, err = {}, "", ""
+    by_link, via, err, skipped = {}, "", "", []
 
     def add(items, tags):
         for i in items:
@@ -286,7 +293,7 @@ def collect(src):
             kept.setdefault("tags", set()).update(tags)
 
     try:
-        via, items = fetch_feed(attempts, src.get("only"), src.get("max", MAX_PER_SOURCE), src.get("fresh_hours"))
+        via, items = fetch_feed(attempts, src.get("only"), src.get("max", MAX_PER_SOURCE), src.get("fresh_hours"), skipped)
         add(items, src.get("tags", []) if via == "rss" else [])
     except Exception as e:  # noqa: BLE001
         err = str(e)
@@ -304,6 +311,8 @@ def collect(src):
     if not items:
         return src["id"], {"ok": False, "error": err or "empty"}, []
     st = {"ok": True, "via": via or "topics", "count": len(items)}
+    if via and skipped:
+        st["skipped"] = "; ".join(skipped)   # why the source's own feed wasn't used, e.g. "rss: HTTPError 403"
     if src.get("feeds"):
         st["topics"] = f"{topics_ok}/{len(src['feeds'])}"
     return src["id"], st, items
@@ -503,7 +512,8 @@ def main():
     (ROOT / "data" / "feeds.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for s in out["sources"]:
         print(("OK  " if s["ok"] else "FAIL"), s["id"], s.get("via", ""), s.get("count", s.get("error", "")), s.get("topics", ""),
-              ("(" + s["error"] + ")") if s["ok"] and s.get("error") else "")
+              ("(" + s["error"] + ")") if s["ok"] and s.get("error") else "",
+              ("[skipped " + s["skipped"] + "]") if s.get("skipped") else "")
     return 0
 
 
