@@ -195,6 +195,7 @@
     {"id": "israelhayom-en", "name": "Israel Hayom",   "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.israelhayom.com/feed/", "fallback": "israelhayom.com"},
     {"id": "jns",         "name": "JNS",               "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.jns.org/feed/", "fallback": "jns.org"},
     {"id": "jta",         "name": "JTA",               "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.jta.org/feed", "fallback": "jta.org"},
+    {"id": "win",         "name": "World Israel News", "cat": "news",    "ui": "en", "lang": "en", "url": "https://worldisraelnews.com/feed/", "fallback": "worldisraelnews.com"},
     {"id": "jpost-sport", "name": "Jerusalem Post",    "cat": "sport",   "ui": "en", "lang": "en", "url": "https://www.jpost.com/rss/rssfeedssports.aspx", "fallback": ""},
     {"id": "globes-en",   "name": "Globes",            "cat": "economy", "ui": "en", "lang": "en", "url": "https://en.globes.co.il/WebService/Rss/RssFeeder.asmx/FeederNode?iID=1725", "fallback": "en.globes.co.il"},
     {"id": "ctech",       "name": "CTech",             "cat": "tech",    "ui": "en", "lang": "en", "url": "", "fallback": "calcalistech.com"},
