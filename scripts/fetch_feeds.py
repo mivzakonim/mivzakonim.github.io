@@ -374,7 +374,29 @@ def page_image(url):
         m = OG_IMAGE.search(download(url)[:400_000].decode("utf-8", "replace"))
     except Exception:  # noqa: BLE001
         return ""
-    return html.unescape(m.group(1) or m.group(2)) if m else ""
+    return small_wp_image(html.unescape(m.group(1) or m.group(2))) if m else ""
+
+
+WP_IMAGE = re.compile(r"^(https?://[^?#]+/wp-content/uploads/[^?#]+?)(?:-\d+x\d+)?(\.(?:jpe?g|png|webp))$", re.I)
+
+
+def small_wp_image(img):
+    """A WordPress site's small copy of a picture, if it has one (e.g. Israel Hayom).
+
+    Preview pictures are often the full-size upload (100-300 KB). WordPress keeps small copies
+    named like "-300x200.jpg"; their size depends on the picture's shape, so check that one exists.
+    """
+    m = WP_IMAGE.match(img or "")
+    if not m:
+        return img
+    for size in ("-300x200", "-150x150"):
+        small = m.group(1) + size + m.group(2)
+        try:
+            download(small)
+            return small
+        except Exception:  # noqa: BLE001
+            continue
+    return img
 
 
 def add_page_images(items, prev_items):
