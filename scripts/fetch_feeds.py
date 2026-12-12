@@ -364,6 +364,38 @@ def tag_item(item, rules):
         item["tags"] = sorted(tags)
 
 
+PAGE_IMG_MAX = 20   # article pages read per run for "page_img" sources; the rest wait for the next run
+OG_IMAGE = re.compile(r"""<meta[^>]+(?:property=["']og:image["'][^>]+content=["']([^"']+)|content=["']([^"']+)["'][^>]+property=["']og:image["'])""", re.I)
+
+
+def page_image(url):
+    """The article's preview picture (og:image), or "" if it has none or can't be read."""
+    try:
+        m = OG_IMAGE.search(download(url)[:400_000].decode("utf-8", "replace"))
+    except Exception:  # noqa: BLE001
+        return ""
+    return html.unescape(m.group(1) or m.group(2)) if m else ""
+
+
+def add_page_images(items, prev_items):
+    """Fill in pictures from the article pages, for sources whose feed has none (e.g. JNS).
+
+    A picture found in an earlier run is reused from the published feeds.json, so each
+    run reads only the pages of new articles.
+    """
+    known = {i["link"]: i["img"] for i in prev_items if i.get("img")}
+    todo = []
+    for i in items:
+        if not i["img"]:
+            i["img"] = known.get(i["link"], "")
+            if not i["img"]:
+                todo.append(i)
+    todo = todo[:PAGE_IMG_MAX]
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for i, img in zip(todo, ex.map(lambda i: page_image(i["link"]), todo)):
+            i["img"] = img
+
+
 def load_previous():
     """Articles of the previous published run."""
     try:
@@ -389,7 +421,9 @@ def main():
     with ThreadPoolExecutor(max_workers=8) as ex:
         results = list(ex.map(collect, cfg["sources"]))
     undated = [i for _, _, its in results for i in its if not i["date"]]
-    prev_items = load_previous() if undated or any(not st["ok"] for _, st, _ in results) else []
+    page_img = {s["id"] for s in cfg["sources"] if s.get("page_img")}
+    need_prev = undated or page_img or any(not st["ok"] for _, st, _ in results)
+    prev_items = load_previous() if need_prev else []
     previous = recent_by_source(prev_items)
     # Some feeds (e.g. formula1.com) give no dates: use the time an article was first seen,
     # kept from run to run through the published feeds.json.
@@ -400,6 +434,7 @@ def main():
     cat_of = {s["id"]: s["cat"] for s in cfg["sources"]}
     match_of = {s["id"] for s in cfg["sources"] if s.get("match")}
     tab_rx = {c["id"]: re.compile("|".join(keyword_pattern(k) for k in c["kw"])) for c in cfg["categories"] if c.get("kw")}
+    add_page_images([i for sid, _, its in results if sid in page_img for i in its], prev_items)
     status, items, seen = {}, [], {}
     for sid, st, its in results:
         if sid in match_of and st["ok"]:

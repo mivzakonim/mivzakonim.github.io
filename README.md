@@ -18,6 +18,8 @@ to use Google News. The next run picks up the change.
 Set `lang` for a source that isn't in Hebrew (`"en"`, `"de"`), and `name_en` for a Hebrew name.
 `fresh_hours` makes a source skip its own feed when its newest article is older than that, and use
 the Google News fallback instead (ynetnews' own feed, which has pictures, sometimes stops updating).
+`page_img` takes each article's picture from its page (the og:image preview tag) when the feed has
+none, e.g. JNS. Pictures already found are reused from the published feeds.json.
 
 ## English
 Settings → Language switches the app to English, left to right. In English the app shows the
