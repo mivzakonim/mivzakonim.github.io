@@ -190,7 +190,7 @@
        {"tags": ["world"], "url": "https://www.jpost.com/rss/rssfeedsmiddleeastnews.aspx"}
      ]},
     {"id": "ynetnews",    "name": "Ynetnews",          "cat": "news",    "ui": "en", "lang": "en", "url": "", "fallback": "ynetnews.com"},
-    {"id": "i24news",     "name": "i24NEWS",           "cat": "news",    "ui": "en", "lang": "en", "url": "", "fallback": "i24news.tv/en"},
+    {"id": "i24news",     "name": "i24NEWS",           "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.i24news.tv/en/sitemapGoogleNews.xml", "fallback": "i24news.tv/en"},
     {"id": "inn",         "name": "Israel National News", "cat": "news", "ui": "en", "lang": "en", "url": "https://www.israelnationalnews.com/Rss.aspx?act=.1", "fallback": "israelnationalnews.com"},
     {"id": "israelhayom-en", "name": "Israel Hayom",   "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.israelhayom.com/feed/", "fallback": "israelhayom.com"},
     {"id": "jns",         "name": "JNS",               "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.jns.org/feed/", "fallback": "jns.org"},
