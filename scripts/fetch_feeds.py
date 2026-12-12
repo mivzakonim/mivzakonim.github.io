@@ -259,6 +259,17 @@ def fetch_feed(attempts, only=None, limit=MAX_PER_SOURCE, fresh_hours=None):
     raise RuntimeError(err)
 
 
+def thumb(img):
+    """Ask for a small picture where the image server can resize it.
+
+    The app shows a ~92x70 thumbnail; Jerusalem Post feeds link to originals of up to
+    7000px (over 1 MB each), which load slowly or not at all on a phone.
+    """
+    if "images.jpost.com/" in img:
+        return re.sub(r"h_\d+,w_\d+", "h_140,w_184", img)
+    return img
+
+
 def collect(src):
     attempts = []
     if src.get("url"):
@@ -270,6 +281,7 @@ def collect(src):
     def add(items, tags):
         for i in items:
             i["src"] = src["id"]
+            i["img"] = thumb(i["img"])
             kept = by_link.setdefault(i["link"], i)
             kept.setdefault("tags", set()).update(tags)
 
