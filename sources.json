@@ -179,11 +179,7 @@
     {"id": "blick",       "name": "Blick",             "cat": "world", "url": "https://www.blick.ch/rss.xml", "fallback": "blick.ch", "lang": "de"},
 
     {"id": "toi-live",    "name": "Times of Israel",   "cat": "flash",   "ui": "en", "lang": "en", "url": "https://www.timesofisrael.com/feed/?post_type=liveblog_entry", "fallback": "timesofisrael.com/liveblog_entry"},
-    {"id": "toi-news",    "name": "Times of Israel",   "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.timesofisrael.com/feed/", "fallback": "timesofisrael.com",
-     "feeds": [
-       {"tags": [], "url": "https://www.timesofisrael.com/israel-inside/feed/"},
-       {"tags": [], "url": "https://www.timesofisrael.com/israel-and-the-region/feed/"}
-     ]},
+    {"id": "toi-news",    "name": "Times of Israel",   "cat": "news",    "ui": "en", "lang": "en", "url": "https://feeds.feedburner.com/TheTimesOfIsrael", "fallback": "timesofisrael.com"},
     {"id": "jpost-news",  "name": "Jerusalem Post",    "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.jpost.com/rss/rssfeedsisraelnews.aspx", "fallback": "jpost.com",
      "feeds": [
        {"tags": [],        "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx"},
