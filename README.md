@@ -15,3 +15,12 @@ open it in Chrome on your phone and choose **Add to Home screen**.
 ## Add or change a source
 Edit `sources.json`. Set `url` to the site's RSS address, and/or set `fallback` to the site's domain
 to use Google News. The next run picks up the change.
+Set `lang` for a source that isn't in Hebrew (`"en"`, `"de"`), and `name_en` for a Hebrew name.
+
+## English
+Settings → Language switches the app to English, left to right. In English the app shows the
+non-Hebrew sources: the English-language Israeli sites (marked `"ui": "en"`, hidden in Hebrew), and
+others such as Formula 1, Yahoo and Blick. "Also show Hebrew sources" adds the Hebrew ones; their
+headlines stay in Hebrew and their articles open through Google Translate.
+Tabs and topics take their English names from `name_en`. Topic keywords (`kw`) hold both Hebrew and
+English words. A tab with no source in the current language (weather, in English) is hidden.

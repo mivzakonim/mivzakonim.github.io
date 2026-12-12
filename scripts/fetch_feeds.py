@@ -409,18 +409,19 @@ def main():
         else:
             i.pop("tags", None)
             i.pop("_kw", None)
-    # the app only needs each tab's and topic's id and name, not the matching rules
+    # the app only needs each tab's and topic's id and names (Hebrew, English), not the matching rules
+    names = ("id", "name", "name_en")
     categories = []
     for c in cfg["categories"]:
-        c = dict(c)
-        c.pop("kw", None)
+        out_c = {k: c[k] for k in names if k in c}
         if c.get("subs"):
-            c["subs"] = [{"id": x["id"], "name": x["name"]} for x in c["subs"]]
-        categories.append(c)
+            out_c["subs"] = [{k: x[k] for k in names if k in x} for x in c["subs"]]
+        categories.append(out_c)
     out = {
         "updated": int(time.time()),
         "categories": categories,
-        "sources": [{k: s.get(k) for k in ("id", "name", "cat", "lang")} | status[s["id"]] for s in cfg["sources"]],
+        # ui "en": a source shown only when the app is in English
+        "sources": [{k: s[k] for k in ("id", "name", "name_en", "cat", "lang", "ui") if s.get(k)} | status[s["id"]] for s in cfg["sources"]],
         "items": items,
     }
     (ROOT / "data").mkdir(exist_ok=True)

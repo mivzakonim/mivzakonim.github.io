@@ -1,88 +1,88 @@
 {
   "categories": [
-    {"id": "flash",   "name": "מבזקים"},
-    {"id": "news",    "name": "חדשות", "subs": [
-      {"id": "security", "name": "צבא וביטחון", "url": ["news-military", "/news/defense"],
-       "kw": ["צה\"ל", "צבא*", "חייל*", "לוחם*", "מחבל*", "פיגוע*", "טיל*", "רקט*", "יירוט", "כטב\"ם", "כטב\"מים", "חיזבאללה", "חמאס", "חות'ים", "איראן", "האיראני*", "שב\"כ", "עזה", "רצועת עזה", "לבנון", "חטופ*", "מילואים", "מילואימניק*", "תקיפה", "תקיפות", "חוסל*", "חיסול", "=ירי", "בירי", "הירי", "אזעקה", "אזעקות", "פיקוד העורף", "ביטחון*", "ביטחוני*", "הרמטכ\"ל", "רמטכ\"ל", "מטוסי קרב", "חיל האוויר", "פיקוד הצפון", "פיקוד הדרום"]},
-      {"id": "politics", "name": "פוליטיקה וממשל", "url": ["news-politics", "/news/politics", "/news/geopolitics"],
-       "kw": ["נתניהו", "ממשלה", "ממשלת", "קואליצי*", "אופוזיצי*", "כנסת", "ח\"כ", "ח\"כית", "חברי הכנסת", "השר", "השרה", "שרת", "שרים", "שר הביטחון", "שר האוצר", "שר החוץ", "שר המשפטים", "בחירות", "ליכוד", "יש עתיד", "מפלג*", "ראש הממשלה", "רה\"מ", "הצעת חוק", "גוש השינוי", "לפיד", "בן גביר", "סמוטריץ'", "גנץ", "בנט", "ליברמן", "אייזנקוט", "דרעי", "גולן", "סקר", "סקרי", "מנדטים", "פוליטי*"]},
-      {"id": "israel", "name": "חדשות בארץ", "url": ["/news/israel", "/news/local"],
-       "kw": ["עירייה", "עיריית", "ראש העיר", "תאונה", "תאונת", "תאונות", "מד\"א", "כבאות", "כבאים", "שריפה", "מזג האוויר", "רכבת ישראל", "תחבורה ציבורית", "הסתדרות", "שביתה", "שביתת", "משרד החינוך", "שנת הלימודים"]},
-      {"id": "law", "name": "משפט ופלילים", "url": ["news-law", "/news/crime", "/news/law"],
-       "kw": ["משטרה", "שוטר*", "נעצר*", "מעצר*", "כתב אישום", "נאשם*", "הורשע*", "גזר הדין", "גזר דין", "בית המשפט", "בית משפט", "בג\"ץ", "בג\"צ", "פרקליטות", "שופט*", "רצח", "נרצח*", "נדקר*", "דקירה", "אונס", "חשוד*", "היועמ\"ש", "היועמ\"שית", "היועצת המשפטית", "עבריינ*", "פשיעה"]},
-      {"id": "world", "name": "חדשות בעולם", "url": ["news-world", "/news/world"],
-       "kw": ["ארה\"ב", "טראמפ", "אמריקה", "האמריקני*", "האמריקאי*", "רוסיה", "פוטין", "אוקראינה", "זלנסקי", "סין", "הסיני*", "אירופה", "האיחוד האירופי", "בריטניה", "צרפת", "גרמניה", "האו\"ם", "הבית הלבן", "וושינגטון", "ניו יורק", "יפן", "הודו", "טורקיה", "ארדואן", "סעודיה", "קוריאה", "ונצואלה"]},
-      {"id": "health", "name": "בריאות",
-       "kw": ["בריאות", "רופא*", "בית חולים", "בית החולים", "בתי חולים", "סרטן", "נגיף", "חיסון*", "משרד הבריאות", "אשפוז*", "מאושפז*", "מחלה", "מחלת", "רפואי*", "תרופה", "תרופות"]},
-      {"id": "other", "name": "אקטואליה"}
+    {"id": "flash",   "name": "מבזקים", "name_en": "Breaking"},
+    {"id": "news",    "name": "חדשות", "name_en": "News", "subs": [
+      {"id": "security", "name": "צבא וביטחון", "name_en": "Security & defense", "url": ["news-military", "/news/defense"],
+       "kw": ["צה\"ל", "צבא*", "חייל*", "לוחם*", "מחבל*", "פיגוע*", "טיל*", "רקט*", "יירוט", "כטב\"ם", "כטב\"מים", "חיזבאללה", "חמאס", "חות'ים", "איראן", "האיראני*", "שב\"כ", "עזה", "רצועת עזה", "לבנון", "חטופ*", "מילואים", "מילואימניק*", "תקיפה", "תקיפות", "חוסל*", "חיסול", "=ירי", "בירי", "הירי", "אזעקה", "אזעקות", "פיקוד העורף", "ביטחון*", "ביטחוני*", "הרמטכ\"ל", "רמטכ\"ל", "מטוסי קרב", "חיל האוויר", "פיקוד הצפון", "פיקוד הדרום", "IDF", "army", "soldier*", "terror*", "missile*", "rocket*", "drone*", "Hezbollah", "Hamas", "Houthi*", "Iran", "Iranian*", "Gaza", "Lebanon", "hostage*", "reservist*", "airstrike*", "Shin Bet", "Mossad", "military", "Home Front Command", "sirens", "interception", "defense minister", "chief of staff"]},
+      {"id": "politics", "name": "פוליטיקה וממשל", "name_en": "Politics", "url": ["news-politics", "/news/politics", "/news/geopolitics", "politics-and-diplomacy"],
+       "kw": ["נתניהו", "ממשלה", "ממשלת", "קואליצי*", "אופוזיצי*", "כנסת", "ח\"כ", "ח\"כית", "חברי הכנסת", "השר", "השרה", "שרת", "שרים", "שר הביטחון", "שר האוצר", "שר החוץ", "שר המשפטים", "בחירות", "ליכוד", "יש עתיד", "מפלג*", "ראש הממשלה", "רה\"מ", "הצעת חוק", "גוש השינוי", "לפיד", "בן גביר", "סמוטריץ'", "גנץ", "בנט", "ליברמן", "אייזנקוט", "דרעי", "גולן", "סקר", "סקרי", "מנדטים", "פוליטי*", "Netanyahu", "Eisenkot", "Lapid", "Bennett", "Ben Gvir", "Smotrich", "Gantz", "Liberman", "Deri", "Knesset", "MK", "MKs", "coalition", "opposition", "government", "cabinet", "minister", "election*", "Likud", "Yesh Atid", "poll", "polls", "prime minister", "politic*"]},
+      {"id": "israel", "name": "חדשות בארץ", "name_en": "Israel", "url": ["/news/israel", "/news/local"],
+       "kw": ["עירייה", "עיריית", "ראש העיר", "תאונה", "תאונת", "תאונות", "מד\"א", "כבאות", "כבאים", "שריפה", "מזג האוויר", "רכבת ישראל", "תחבורה ציבורית", "הסתדרות", "שביתה", "שביתת", "משרד החינוך", "שנת הלימודים", "Tel Aviv", "Jerusalem", "Haifa", "Beersheba", "municipality", "mayor", "road accident", "car crash", "Magen David Adom", "MDA", "firefighters", "Israel Railways", "public transport", "Histadrut", "general strike", "Education Ministry", "school year"]},
+      {"id": "law", "name": "משפט ופלילים", "name_en": "Law & crime", "url": ["news-law", "/news/crime", "/news/law"],
+       "kw": ["משטרה", "שוטר*", "נעצר*", "מעצר*", "כתב אישום", "נאשם*", "הורשע*", "גזר הדין", "גזר דין", "בית המשפט", "בית משפט", "בג\"ץ", "בג\"צ", "פרקליטות", "שופט*", "רצח", "נרצח*", "נדקר*", "דקירה", "אונס", "חשוד*", "היועמ\"ש", "היועמ\"שית", "היועצת המשפטית", "עבריינ*", "פשיעה", "police", "arrest*", "indictment", "indicted", "convicted", "sentenced", "court", "Supreme Court", "High Court", "prosecut*", "judge*", "murder*", "stabbing", "stabbed", "rape", "suspect*", "attorney general", "crime*", "criminal*"]},
+      {"id": "world", "name": "חדשות בעולם", "name_en": "World news", "url": ["news-world", "/news/world", "jpost.com/middle-east/", "jpost.com/international/"],
+       "kw": ["ארה\"ב", "טראמפ", "אמריקה", "האמריקני*", "האמריקאי*", "רוסיה", "פוטין", "אוקראינה", "זלנסקי", "סין", "הסיני*", "אירופה", "האיחוד האירופי", "בריטניה", "צרפת", "גרמניה", "האו\"ם", "הבית הלבן", "וושינגטון", "ניו יורק", "יפן", "הודו", "טורקיה", "ארדואן", "סעודיה", "קוריאה", "ונצואלה", "U.S.", "Trump", "Washington", "White House", "Russia*", "Putin", "Ukrain*", "Zelensky", "China", "Chinese", "Europe*", "EU", "Britain", "British", "UK", "France", "French", "Germany", "German", "United Nations", "Japan", "India", "Turkey", "Erdogan", "Saudi*", "Korea*", "Venezuela", "Syria*", "Iraq*", "Egypt*", "Jordan", "Qatar*"]},
+      {"id": "health", "name": "בריאות", "name_en": "Health",
+       "kw": ["בריאות", "רופא*", "בית חולים", "בית החולים", "בתי חולים", "סרטן", "נגיף", "חיסון*", "משרד הבריאות", "אשפוז*", "מאושפז*", "מחלה", "מחלת", "רפואי*", "תרופה", "תרופות", "health", "doctor*", "hospital*", "cancer", "virus", "vaccine*", "Health Ministry", "patient*", "disease*", "medical", "medicine*", "medication*"]},
+      {"id": "other", "name": "אקטואליה", "name_en": "General"}
     ]},
-    {"id": "weather", "name": "מזג אוויר",
+    {"id": "weather", "name": "מזג אוויר", "name_en": "Weather",
      "kw": ["מזג האוויר", "מזג האויר", "מזג אוויר", "מזג אויר", "תחזית מזג", "חזאי*", "מטאורולוג*", "טמפרטור*", "מעלות צלזיוס", "גשם", "גשמים", "גשום", "גשומה", "ממטר", "ממטרים", "ממטרי", "מעונן*", "ערפל", "ערפילי*", "אובך", "שרב", "חמסין", "גל חום", "גל קור", "עומס חום", "התקררות", "לחות גבוהה", "רוחות חזקות", "רוחות עזות", "משבי רוח", "סופה", "סופת*", "סופות*", "ברקים", "ברד", "שלג", "שלגים", "שיטפון", "שטפון", "שיטפונות", "שטפונות", "הצפה", "הצפות", "מכ\"ם גשם", "מכ\"ם הגשם", "מכ\"ם עננים", "טורנדו", "הוריקן*", "טייפון", "מפלס הכנרת"]},
-    {"id": "sport",   "name": "ספורט", "subs": [
-      {"id": "football", "name": "כדורגל", "url": ["soccer", "football", "folderid=64&", "folderid=8573&", "folderid=394&", "folderid=285&", "folderid=378&", "folderid=376&", "folderid=609&", "folderid=4022&", "folderid=252&", "folderid=3075&", "folderid=496&", "folderid=409&", "folderid=398&"],
-       "kw": ["כדורגל*", "פרמייר ליג", "ליגת האלופות", "צ'מפיונס", "הליגה האירופית", "ליגת הקונפרנס", "לה ליגה", "בונדסליגה", "סרייה א", "ליגה אנגלית", "ליגה ספרדית", "ליגה איטלקית", "ליגה לאומית", "גול", "גולים", "שער", "שערים", "שוער*", "בלם", "בלמים", "חלוץ", "פנדל*", "מונדיאל", "אופ\"א", "פיפ\"א", "UEFA", "FIFA", "כרטיס אדום", "ריאל מדריד", "ברצלונה", "מנצ'סטר", "ליברפול", "ארסנל", "צ'לסי", "טוטנהאם", "באיירן", "יובנטוס", "מילאן", "אינטר", "בית\"ר", "הפועל באר שבע", "גביע המדינה", "גביע הטוטו", "ההתאחדות לכדורגל", "רונאלדו", "מסי", "אמבפה", "הולאנד", "ליגת העל בכדורגל"],
+    {"id": "sport",   "name": "ספורט", "name_en": "Sport", "subs": [
+      {"id": "football", "name": "כדורגל", "name_en": "Football", "url": ["soccer", "football", "folderid=64&", "folderid=8573&", "folderid=394&", "folderid=285&", "folderid=378&", "folderid=376&", "folderid=609&", "folderid=4022&", "folderid=252&", "folderid=3075&", "folderid=496&", "folderid=409&", "folderid=398&"],
+       "kw": ["כדורגל*", "פרמייר ליג", "ליגת האלופות", "צ'מפיונס", "הליגה האירופית", "ליגת הקונפרנס", "לה ליגה", "בונדסליגה", "סרייה א", "ליגה אנגלית", "ליגה ספרדית", "ליגה איטלקית", "ליגה לאומית", "גול", "גולים", "שער", "שערים", "שוער*", "בלם", "בלמים", "חלוץ", "פנדל*", "מונדיאל", "אופ\"א", "פיפ\"א", "UEFA", "FIFA", "כרטיס אדום", "ריאל מדריד", "ברצלונה", "מנצ'סטר", "ליברפול", "ארסנל", "צ'לסי", "טוטנהאם", "באיירן", "יובנטוס", "מילאן", "אינטר", "בית\"ר", "הפועל באר שבע", "גביע המדינה", "גביע הטוטו", "ההתאחדות לכדורגל", "רונאלדו", "מסי", "אמבפה", "הולאנד", "ליגת העל בכדורגל", "football", "soccer", "Premier League", "Champions League", "Europa League", "Conference League", "La Liga", "Bundesliga", "Serie A", "goal", "goals", "striker", "goalkeeper", "World Cup", "Maccabi Haifa", "Hapoel Beersheba", "Beitar", "Real Madrid", "Barcelona", "Liverpool", "Arsenal", "Chelsea", "Manchester", "Bayern", "Juventus"],
        "re": ["(?<![\\d:])\\d:\\d(?![\\d:])"]},
-      {"id": "basketball", "name": "כדורסל", "url": ["basketball", "folderid=274&", "folderid=405&", "folderid=416&", "folderid=11798&"],
-       "kw": ["כדורסל*", "NBA", "יורוליג", "יורוקאפ", "ווינר סל", "ליגת העל בכדורסל", "שלש*", "ריבאונד*", "אסיסט*", "סל", "סלים", "דאנק", "לייקרס", "סלטיקס", "ווריורס", "ניקס", "בולס", "לברון", "קארי", "דונצ'יץ'", "יאניס", "אבדיה", "אולימפיאקוס", "פנאתינייקוס", "פרטיזן", "צרבנה זבזדה", "היכל מנורה", "ליגת ווינר", "הפלייאוף"],
+      {"id": "basketball", "name": "כדורסל", "name_en": "Basketball", "url": ["basketball", "folderid=274&", "folderid=405&", "folderid=416&", "folderid=11798&"],
+       "kw": ["כדורסל*", "NBA", "יורוליג", "יורוקאפ", "ווינר סל", "ליגת העל בכדורסל", "שלש*", "ריבאונד*", "אסיסט*", "סל", "סלים", "דאנק", "לייקרס", "סלטיקס", "ווריורס", "ניקס", "בולס", "לברון", "קארי", "דונצ'יץ'", "יאניס", "אבדיה", "אולימפיאקוס", "פנאתינייקוס", "פרטיזן", "צרבנה זבזדה", "היכל מנורה", "ליגת ווינר", "הפלייאוף", "basketball", "EuroLeague", "EuroCup", "Lakers", "Celtics", "Warriors", "Knicks", "LeBron", "Curry", "Doncic", "Avdija", "rebound*", "three-pointer*", "dunk"],
        "re": ["(?<!\\d)(?:[4-9]\\d|1[0-4]\\d):(?:[4-9]\\d|1[0-4]\\d)(?!\\d)"]},
-      {"id": "tennis", "name": "טניס", "url": ["tennis"],
-       "kw": ["טניס*", "טניסאי*", "טניסאית*", "וימבלדון", "ווימבלדון", "רולאן גארוס", "אליפות אוסטרליה הפתוחה", "אליפות ארה\"ב הפתוחה", "ATP", "WTA", "אלקראס", "סינר", "ג'וקוביץ'", "נדאל", "פדרר", "סבלנקה", "שוויונטק", "גביע דייוויס", "גביע בילי ג'ין קינג", "גמר הסבב"]},
-      {"id": "formula", "name": "פורמולה 1", "url": ["formula1", "/f1/", "formula-1"],
-       "kw": ["פורמולה*", "F1", "גרנד פרי", "הגרנד פרי", "ורסטפן", "המילטון", "לקלר", "נוריס", "פיאסטרי", "סטרול", "אנטונלי", "שומאכר", "מקלארן", "פרארי", "פול פוזישן", "מירוץ מכוניות", "מירוצי מכוניות", "מרוץ מכוניות", "מרוצי מכוניות", "ספורט מוטורי", "נהג פורמולה", "אליפות הנהגים", "אליפות היצרנים", "FIA"]},
-      {"id": "other", "name": "ספורט אחר"}
+      {"id": "tennis", "name": "טניס", "name_en": "Tennis", "url": ["tennis"],
+       "kw": ["טניס*", "טניסאי*", "טניסאית*", "וימבלדון", "ווימבלדון", "רולאן גארוס", "אליפות אוסטרליה הפתוחה", "אליפות ארה\"ב הפתוחה", "ATP", "WTA", "אלקראס", "סינר", "ג'וקוביץ'", "נדאל", "פדרר", "סבלנקה", "שוויונטק", "גביע דייוויס", "גביע בילי ג'ין קינג", "גמר הסבב", "tennis", "Wimbledon", "Roland Garros", "French Open", "US Open", "Australian Open", "Alcaraz", "Sinner", "Djokovic", "Nadal", "Federer", "Sabalenka", "Swiatek", "Davis Cup"]},
+      {"id": "formula", "name": "פורמולה 1", "name_en": "Formula 1", "url": ["formula1", "/f1/", "formula-1"],
+       "kw": ["פורמולה*", "F1", "גרנד פרי", "הגרנד פרי", "ורסטפן", "המילטון", "לקלר", "נוריס", "פיאסטרי", "סטרול", "אנטונלי", "שומאכר", "מקלארן", "פרארי", "פול פוזישן", "מירוץ מכוניות", "מירוצי מכוניות", "מרוץ מכוניות", "מרוצי מכוניות", "ספורט מוטורי", "נהג פורמולה", "אליפות הנהגים", "אליפות היצרנים", "FIA", "Formula One", "Grand Prix", "Verstappen", "Hamilton", "Leclerc", "Norris", "Piastri", "McLaren", "Ferrari", "pole position"]},
+      {"id": "other", "name": "ספורט אחר", "name_en": "Other sports"}
     ]},
-    {"id": "economy", "name": "כלכלה", "subs": [
-      {"id": "capital", "name": "שוק ההון", "url": ["/capitalmarket/", "/globalmarkets/", "/mutualfunds/", "/markets/", "/wallstreet/"],
-       "kw": ["בורסה", "בורסת", "מניה", "מניות", "מניית", "ת\"א 35", "ת\"א 125", "נאסד\"ק", "וול סטריט", "S&P", "דאו ג'ונס", "אג\"ח", "קרן נאמנות", "קרנות נאמנות", "תשואה", "תשואות", "הנפקה", "הנפקת", "IPO", "המסחר", "משקיע*", "ביטקוין", "קריפטו", "שער הדולר", "וול סטריט", "דוחות", "הדוחות", "רווח נקי", "שווי שוק"]},
-      {"id": "realestate", "name": "נדל\"ן", "url": ["real-estate", "realestate"],
-       "kw": ["נדל\"ן", "דירה", "דירות", "משכנתא", "משכנתאות", "שכירות", "שכר דירה", "יזם*", "קבלן*", "מחירי הדיור", "דיור", "התחדשות עירונית", "תמ\"א", "פינוי בינוי", "רמ\"י", "קרקע*", "מגרש*", "בנייה"]},
-      {"id": "consumer", "name": "צרכנות", "url": ["news-money", "/consumer/"],
-       "kw": ["מחיר*", "התייקרות", "מתייקר*", "הוזל*", "סופרמרקט", "שופרסל", "רמי לוי", "יוחננוף", "צרכנ*", "קניות", "מבצע*", "הנחה", "הנחות", "ארנונה", "יוקר המחיה", "סל הקניות", "רשתות השיווק", "קמעונא*", "ביטול עסקה", "החזר כספי"]},
-      {"id": "hitech", "name": "הייטק", "url": ["/biztech/", "/technation/"],
-       "kw": ["הייטק", "היי-טק", "סטארט-אפ", "סטארטאפ", "סטארט־אפ", "סטארט אפ", "אקזיט", "גיוס", "גייסה", "הון סיכון", "אנבידיה", "Nvidia", "אינטל", "גוגל", "מיקרוסופט", "אפל", "מטא", "אמזון", "בינה מלאכותית", "AI", "OpenAI", "יוניקורן", "טכנולוגי*", "סייבר", "שבבים", "שבב", "צ'יפ*"]},
-      {"id": "finance", "name": "פיננסים ובנקאות", "url": ["/longtermsavings/", "/banking/"],
-       "kw": ["בנק", "הבנק", "בנקים", "הבנקים", "בנק ישראל", "ריבית", "הריבית", "אשראי", "הלוואה", "הלוואות", "ביטוח", "ביטוחי", "חברות הביטוח", "פנסיה", "פנסיוני", "קרן השתלמות", "קרנות השתלמות", "חיסכון", "כרטיס אשראי", "כרטיסי אשראי", "אינפלציה", "מדד המחירים", "לאומי", "הפועלים", "דיסקונט", "מזרחי טפחות"]},
-      {"id": "other", "name": "כלכלה כללית"}
+    {"id": "economy", "name": "כלכלה", "name_en": "Economy", "subs": [
+      {"id": "capital", "name": "שוק ההון", "name_en": "Markets", "url": ["/capitalmarket/", "/globalmarkets/", "/mutualfunds/", "/markets/", "/wallstreet/"],
+       "kw": ["בורסה", "בורסת", "מניה", "מניות", "מניית", "ת\"א 35", "ת\"א 125", "נאסד\"ק", "וול סטריט", "S&P", "דאו ג'ונס", "אג\"ח", "קרן נאמנות", "קרנות נאמנות", "תשואה", "תשואות", "הנפקה", "הנפקת", "IPO", "המסחר", "משקיע*", "ביטקוין", "קריפטו", "שער הדולר", "וול סטריט", "דוחות", "הדוחות", "רווח נקי", "שווי שוק", "stock*", "shares", "stock exchange", "TASE", "Nasdaq", "Wall Street", "Dow Jones", "bond*", "investor*", "Bitcoin", "crypto*", "shekel", "earnings", "market cap", "TA-35", "TA-125"]},
+      {"id": "realestate", "name": "נדל\"ן", "name_en": "Real estate", "url": ["real-estate", "realestate"],
+       "kw": ["נדל\"ן", "דירה", "דירות", "משכנתא", "משכנתאות", "שכירות", "שכר דירה", "יזם*", "קבלן*", "מחירי הדיור", "דיור", "התחדשות עירונית", "תמ\"א", "פינוי בינוי", "רמ\"י", "קרקע*", "מגרש*", "בנייה", "real estate", "apartment*", "housing", "home prices", "mortgage*", "rent", "rental*", "developer*", "contractor*", "construction", "urban renewal"]},
+      {"id": "consumer", "name": "צרכנות", "name_en": "Consumer", "url": ["news-money", "/consumer/"],
+       "kw": ["מחיר*", "התייקרות", "מתייקר*", "הוזל*", "סופרמרקט", "שופרסל", "רמי לוי", "יוחננוף", "צרכנ*", "קניות", "מבצע*", "הנחה", "הנחות", "ארנונה", "יוקר המחיה", "סל הקניות", "רשתות השיווק", "קמעונא*", "ביטול עסקה", "החזר כספי", "prices", "price hike", "cost of living", "supermarket*", "Shufersal", "Rami Levy", "consumer*", "retail*", "shopping", "discount*"]},
+      {"id": "hitech", "name": "הייטק", "name_en": "High-tech", "url": ["/biztech/", "/technation/"],
+       "kw": ["הייטק", "היי-טק", "סטארט-אפ", "סטארטאפ", "סטארט־אפ", "סטארט אפ", "אקזיט", "גיוס", "גייסה", "הון סיכון", "אנבידיה", "Nvidia", "אינטל", "גוגל", "מיקרוסופט", "אפל", "מטא", "אמזון", "בינה מלאכותית", "AI", "OpenAI", "יוניקורן", "טכנולוגי*", "סייבר", "שבבים", "שבב", "צ'יפ*", "high-tech", "hi-tech", "tech", "startup*", "start-up*", "funding round", "venture capital", "acquisition*", "acquire*", "Intel", "Google", "Microsoft", "Apple", "Meta", "Amazon", "unicorn*", "cyber*", "chip*", "semiconductor*"]},
+      {"id": "finance", "name": "פיננסים ובנקאות", "name_en": "Finance & banking", "url": ["/longtermsavings/", "/banking/"],
+       "kw": ["בנק", "הבנק", "בנקים", "הבנקים", "בנק ישראל", "ריבית", "הריבית", "אשראי", "הלוואה", "הלוואות", "ביטוח", "ביטוחי", "חברות הביטוח", "פנסיה", "פנסיוני", "קרן השתלמות", "קרנות השתלמות", "חיסכון", "כרטיס אשראי", "כרטיסי אשראי", "אינפלציה", "מדד המחירים", "לאומי", "הפועלים", "דיסקונט", "מזרחי טפחות", "bank", "banks", "Bank of Israel", "interest rate*", "credit", "loan*", "insurance", "insurer*", "pension*", "savings", "inflation", "CPI", "Leumi", "Hapoalim", "Discount Bank", "Mizrahi Tefahot"]},
+      {"id": "other", "name": "כלכלה כללית", "name_en": "General economy"}
     ]},
-    {"id": "tech",    "name": "טכנולוגיה ומדע", "subs": [
-      {"id": "gadgets", "name": "גאדג'טים",
-       "kw": ["אייפון", "iPhone", "סמארטפון", "סמארטפונים", "גלקסי", "Galaxy", "סמסונג", "Samsung", "מחשב נייד", "מחשבים ניידים", "לפטופ", "טאבלט", "אייפד", "iPad", "שעון חכם", "שעונים חכמים", "אוזניות", "גאדג'ט*", "פיקסל", "Pixel", "שיאומי", "מקבוק", "MacBook", "אנדרואיד", "Android", "iOS", "טלוויזיה חכמה", "רחפן", "רובוט שואב", "סוללה"]},
-      {"id": "ai", "name": "בינה מלאכותית",
-       "kw": ["בינה מלאכותית", "בינה מלאכותית יוצרת", "AI", "GenAI", "ChatGPT", "צ'אט GPT", "צ'טGPT", "GPT", "OpenAI", "ג'מיני", "Gemini", "Claude", "Anthropic", "אנתרופיק", "LLM", "מודל שפה", "מודלי שפה", "צ'טבוט", "צ'אטבוט", "למידת מכונה", "אנבידיה", "Nvidia", "סוכן AI", "סוכני AI", "סוכני בינה"]},
-      {"id": "cyber", "name": "סייבר",
-       "kw": ["סייבר", "האקר*", "פריצה", "פריצת", "נפרצ*", "כופרה", "כופר", "דליפת מידע", "דליפה", "פישינג", "נוזקה", "נוזקות", "וירוס", "פרצת אבטחה", "פרצה", "אבטחת מידע", "פרטיות", "ransomware", "malware", "phishing", "הונאת", "התחזות"]},
-      {"id": "science", "name": "תגליות מדעיות",
-       "kw": ["מדע", "מדעי*", "מדענ*", "חוקרים", "מחקר", "מחקר חדש", "תגלית", "גילוי", "נאס\"א", "NASA", "חלל", "אסטרונאוט*", "כוכב לכת", "גלקסיה", "טלסקופ", "אבולוציה", "דינוזאור*", "מאובן*", "ארכיאולוג*", "פיזיקה", "ביולוגיה", "גנטי*", "DNA", "אקלים", "משבר האקלים", "מאדים", "הירח", "SpaceX", "ספייס אקס"]},
-      {"id": "startups", "name": "סטארט-אפים",
-       "kw": ["סטארט-אפ*", "סטארטאפ*", "סטארט־אפ*", "סטארט אפ*", "אקזיט*", "גיוס", "גייס*", "הון סיכון", "יוניקורן", "חד קרן", "הייטק", "היי-טק", "משרות", "מייסד*", "שווי"]},
-      {"id": "gaming", "name": "גיימינג",
-       "kw": ["גיימינג", "גיימר*", "משחק וידאו", "משחקי וידאו", "קונסולה", "קונסולת", "פלייסטיישן", "PlayStation", "PS5", "Xbox", "אקסבוקס", "נינטנדו", "Nintendo", "סוויץ'", "Switch", "Steam", "GTA", "פורטנייט"]},
-      {"id": "other", "name": "אחר"}
+    {"id": "tech",    "name": "טכנולוגיה ומדע", "name_en": "Tech & science", "subs": [
+      {"id": "gadgets", "name": "גאדג'טים", "name_en": "Gadgets",
+       "kw": ["אייפון", "iPhone", "סמארטפון", "סמארטפונים", "גלקסי", "Galaxy", "סמסונג", "Samsung", "מחשב נייד", "מחשבים ניידים", "לפטופ", "טאבלט", "אייפד", "iPad", "שעון חכם", "שעונים חכמים", "אוזניות", "גאדג'ט*", "פיקסל", "Pixel", "שיאומי", "מקבוק", "MacBook", "אנדרואיד", "Android", "iOS", "טלוויזיה חכמה", "רחפן", "רובוט שואב", "סוללה", "smartphone*", "laptop*", "tablet*", "smartwatch*", "earbuds", "headphones", "gadget*"]},
+      {"id": "ai", "name": "בינה מלאכותית", "name_en": "AI",
+       "kw": ["בינה מלאכותית", "בינה מלאכותית יוצרת", "AI", "GenAI", "ChatGPT", "צ'אט GPT", "צ'טGPT", "GPT", "OpenAI", "ג'מיני", "Gemini", "Claude", "Anthropic", "אנתרופיק", "LLM", "מודל שפה", "מודלי שפה", "צ'טבוט", "צ'אטבוט", "למידת מכונה", "אנבידיה", "Nvidia", "סוכן AI", "סוכני AI", "סוכני בינה", "artificial intelligence", "chatbot*", "machine learning", "language model*", "AI agent*"]},
+      {"id": "cyber", "name": "סייבר", "name_en": "Cyber",
+       "kw": ["סייבר", "האקר*", "פריצה", "פריצת", "נפרצ*", "כופרה", "כופר", "דליפת מידע", "דליפה", "פישינג", "נוזקה", "נוזקות", "וירוס", "פרצת אבטחה", "פרצה", "אבטחת מידע", "פרטיות", "ransomware", "malware", "phishing", "הונאת", "התחזות", "cyber*", "hacker*", "hack", "hacked", "breach*", "data leak*", "spyware", "vulnerabilit*"]},
+      {"id": "science", "name": "תגליות מדעיות", "name_en": "Science",
+       "kw": ["מדע", "מדעי*", "מדענ*", "חוקרים", "מחקר", "מחקר חדש", "תגלית", "גילוי", "נאס\"א", "NASA", "חלל", "אסטרונאוט*", "כוכב לכת", "גלקסיה", "טלסקופ", "אבולוציה", "דינוזאור*", "מאובן*", "ארכיאולוג*", "פיזיקה", "ביולוגיה", "גנטי*", "DNA", "אקלים", "משבר האקלים", "מאדים", "הירח", "SpaceX", "ספייס אקס", "science", "scientist*", "researchers", "discovery", "space", "astronaut*", "planet*", "galaxy", "telescope", "evolution", "dinosaur*", "fossil*", "archaeolog*", "physics", "biology", "genetic*", "climate", "Mars"]},
+      {"id": "startups", "name": "סטארט-אפים", "name_en": "Startups",
+       "kw": ["סטארט-אפ*", "סטארטאפ*", "סטארט־אפ*", "סטארט אפ*", "אקזיט*", "גיוס", "גייס*", "הון סיכון", "יוניקורן", "חד קרן", "הייטק", "היי-טק", "משרות", "מייסד*", "שווי", "startup*", "start-up*", "unicorn*", "venture capital", "funding round", "founder*", "acquisition*"]},
+      {"id": "gaming", "name": "גיימינג", "name_en": "Gaming",
+       "kw": ["גיימינג", "גיימר*", "משחק וידאו", "משחקי וידאו", "קונסולה", "קונסולת", "פלייסטיישן", "PlayStation", "PS5", "Xbox", "אקסבוקס", "נינטנדו", "Nintendo", "סוויץ'", "Switch", "Steam", "GTA", "פורטנייט", "gaming", "gamer*", "video game*", "console*"]},
+      {"id": "other", "name": "אחר", "name_en": "Other"}
     ]},
-    {"id": "culture", "name": "תרבות ובידור", "subs": [
-      {"id": "cinema", "name": "קולנוע",
-       "kw": ["סרט", "סרטים", "הסרט", "סרטי", "קולנוע", "הוליווד", "אוסקר", "אוסקרים", "במאי*", "במאית", "שחקנית", "שחקן", "פסטיבל קולנוע", "קופות", "טריילר", "מארוול", "דיסני", "פרימיירה", "בכורה"]},
-      {"id": "tv", "name": "טלוויזיה",
-       "kw": ["סדרה", "סדרת", "הסדרה", "סדרות", "ריאליטי", "האח הגדול", "רשת 13", "קשת 12", "כאן 11", "ערוץ 14", "נטפליקס", "Netflix", "HBO", "דיסני פלוס", "Apple TV", "רייטינג", "מנחה", "מנחת", "תוכנית", "התוכנית", "פרס האמי", "האמי", "מאסטר שף", "הכוכב הבא", "טלוויזיה", "הישרדות", "חתונה ממבט ראשון", "פרק"]},
-      {"id": "music", "name": "מוזיקה",
-       "kw": ["שיר", "שירים", "השיר", "אלבום", "האלבום", "זמר", "זמרת", "הזמר", "הזמרת", "להקה", "הלהקה", "הופעה", "הופעות", "קונצרט", "מוזיקה", "מוזיקאי*", "סינגל", "גראמי", "אירוויזיון", "ספוטיפיי", "Spotify", "ראפר", "ראפרית", "פסטיבל", "פלייליסט", "טיילור סוויפט", "מצעד"]},
-      {"id": "gossip", "name": "רכילות",
-       "kw": ["פרידה", "נפרדו", "נפרד*", "מתחתנ*", "התחתנ*", "חתונה", "חתונת", "מאורס*", "אירוסין", "הריון", "בהריון", "בהיריון", "גירושין", "התגרש*", "רומן", "בגידה", "סלבס", "סלב", "סלבריטי*", "תמונה זוגית", "זוגיות", "בזוגיות", "אינסטגרם", "דוגמנית", "דוגמן", "ביקיני", "פפראצי"]},
-      {"id": "lifestyle", "name": "סגנון חיים",
-       "kw": ["אופנה", "טרנד*", "עיצוב", "מסעדה", "מסעדות", "שף", "מתכון", "מתכונים", "אוכל", "יין", "טיול", "טיולים", "חופשה", "תיירות", "כושר", "דיאטה", "תזונה", "יופי", "טיפוח", "קוסמטיקה", "הורות", "יחסים", "=מין", "סקס", "בריאות"]},
-      {"id": "stage", "name": "במה וספרות",
-       "kw": ["תיאטרון", "הצגה", "הצגת", "=ספר", "ספרים", "הספר", "בספר", "סופר", "סופרת", "משורר*", "מחזה", "במה", "אופרה", "בלט", "מחול", "תערוכה", "מוזיאון", "אמנות", "סטנדאפ", "סטנד-אפ"]},
-      {"id": "other", "name": "אחר"}
+    {"id": "culture", "name": "תרבות ובידור", "name_en": "Culture & entertainment", "subs": [
+      {"id": "cinema", "name": "קולנוע", "name_en": "Film",
+       "kw": ["סרט", "סרטים", "הסרט", "סרטי", "קולנוע", "הוליווד", "אוסקר", "אוסקרים", "במאי*", "במאית", "שחקנית", "שחקן", "פסטיבל קולנוע", "קופות", "טריילר", "מארוול", "דיסני", "פרימיירה", "בכורה", "film*", "movie*", "cinema", "Hollywood", "Oscar*", "director", "actor*", "actress*", "box office", "trailer", "premiere"]},
+      {"id": "tv", "name": "טלוויזיה", "name_en": "TV",
+       "kw": ["סדרה", "סדרת", "הסדרה", "סדרות", "ריאליטי", "האח הגדול", "רשת 13", "קשת 12", "כאן 11", "ערוץ 14", "נטפליקס", "Netflix", "HBO", "דיסני פלוס", "Apple TV", "רייטינג", "מנחה", "מנחת", "תוכנית", "התוכנית", "פרס האמי", "האמי", "מאסטר שף", "הכוכב הבא", "טלוויזיה", "הישרדות", "חתונה ממבט ראשון", "פרק", "TV", "television", "series", "reality show", "episode*", "Emmy*", "season"]},
+      {"id": "music", "name": "מוזיקה", "name_en": "Music",
+       "kw": ["שיר", "שירים", "השיר", "אלבום", "האלבום", "זמר", "זמרת", "הזמר", "הזמרת", "להקה", "הלהקה", "הופעה", "הופעות", "קונצרט", "מוזיקה", "מוזיקאי*", "סינגל", "גראמי", "אירוויזיון", "ספוטיפיי", "Spotify", "ראפר", "ראפרית", "פסטיבל", "פלייליסט", "טיילור סוויפט", "מצעד", "song*", "album*", "singer*", "band", "concert*", "music*", "musician*", "Eurovision", "Grammy*", "rapper*", "festival*"]},
+      {"id": "gossip", "name": "רכילות", "name_en": "Celebs",
+       "kw": ["פרידה", "נפרדו", "נפרד*", "מתחתנ*", "התחתנ*", "חתונה", "חתונת", "מאורס*", "אירוסין", "הריון", "בהריון", "בהיריון", "גירושין", "התגרש*", "רומן", "בגידה", "סלבס", "סלב", "סלבריטי*", "תמונה זוגית", "זוגיות", "בזוגיות", "אינסטגרם", "דוגמנית", "דוגמן", "ביקיני", "פפראצי", "divorce*", "wedding", "engaged", "engagement", "pregnan*", "breakup", "celeb*", "romance", "dating"]},
+      {"id": "lifestyle", "name": "סגנון חיים", "name_en": "Lifestyle",
+       "kw": ["אופנה", "טרנד*", "עיצוב", "מסעדה", "מסעדות", "שף", "מתכון", "מתכונים", "אוכל", "יין", "טיול", "טיולים", "חופשה", "תיירות", "כושר", "דיאטה", "תזונה", "יופי", "טיפוח", "קוסמטיקה", "הורות", "יחסים", "=מין", "סקס", "בריאות", "fashion", "design", "restaurant*", "chef*", "recipe*", "food", "wine", "travel*", "vacation*", "tourism", "fitness", "diet", "beauty", "parenting"]},
+      {"id": "stage", "name": "במה וספרות", "name_en": "Stage & books",
+       "kw": ["תיאטרון", "הצגה", "הצגת", "=ספר", "ספרים", "הספר", "בספר", "סופר", "סופרת", "משורר*", "מחזה", "במה", "אופרה", "בלט", "מחול", "תערוכה", "מוזיאון", "אמנות", "סטנדאפ", "סטנד-אפ", "theater", "theatre", "book", "books", "novel*", "author*", "writer*", "poet*", "opera", "ballet", "exhibition*", "museum*", "art", "artist*", "stand-up", "comedian*"]},
+      {"id": "other", "name": "אחר", "name_en": "Other"}
     ]},
-    {"id": "world",   "name": "בעולם"}
+    {"id": "world",   "name": "בעולם", "name_en": "World"}
   ],
   "sources": [
     {"id": "ynet-flash",  "name": "ynet",        "cat": "flash",   "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml", "fallback": "ynet.co.il"},
-    {"id": "walla-flash", "name": "וואלה",       "cat": "flash",   "url": "https://rss.walla.co.il/feed/22",                     "fallback": "walla.co.il"},
+    {"id": "walla-flash", "name": "וואלה", "name_en": "Walla",       "cat": "flash",   "url": "https://rss.walla.co.il/feed/22",                     "fallback": "walla.co.il"},
     {"id": "mako-flash",  "name": "mako",        "cat": "flash",   "url": "https://rcs.mako.co.il/rss/news-israel.xml",          "fallback": "mako.co.il/news"},
-    {"id": "israelhayom-flash", "name": "ישראל היום", "cat": "flash", "url": "https://www.israelhayom.co.il/rss.xml", "fallback": "israelhayom.co.il/news",
+    {"id": "israelhayom-flash", "name": "ישראל היום", "name_en": "Israel Hayom (Hebrew)", "cat": "flash", "url": "https://www.israelhayom.co.il/rss.xml", "fallback": "israelhayom.co.il/news",
      "only": ["israelhayom.co.il/news/"], "max": 20},
-    {"id": "rotter-flash", "name": "רוטר",        "cat": "flash",   "url": "https://rotter.net/rss/rotternews.xml",               "fallback": "rotter.net"},
+    {"id": "rotter-flash", "name": "רוטר", "name_en": "Rotter",        "cat": "flash",   "url": "https://rotter.net/rss/rotternews.xml",               "fallback": "rotter.net"},
 
     {"id": "ynet-news",   "name": "ynet",        "cat": "news",    "url": "https://www.ynet.co.il/Integration/StoryRss2.xml",    "fallback": "ynet.co.il/news",
      "feeds": [
@@ -92,7 +92,7 @@
        {"tags": ["law"],      "url": "https://www.ynet.co.il/Integration/StoryRss190.xml"},
        {"tags": ["world"],    "url": "https://www.ynet.co.il/Integration/StoryRss192.xml"}
      ]},
-    {"id": "walla-news",  "name": "וואלה",       "cat": "news",    "url": "https://rss.walla.co.il/feed/1",                      "fallback": "walla.co.il",
+    {"id": "walla-news",  "name": "וואלה", "name_en": "Walla",       "cat": "news",    "url": "https://rss.walla.co.il/feed/1",                      "fallback": "walla.co.il",
      "feeds": [
        {"tags": ["law"],      "url": "https://rss.walla.co.il/feed/10"}
      ]},
@@ -102,11 +102,11 @@
        {"tags": ["world"],    "url": "https://rcs.mako.co.il/rss/news-world.xml"},
        {"tags": ["law"],      "url": "https://rcs.mako.co.il/rss/news-law.xml"}
      ]},
-    {"id": "c14-news",    "name": "ערוץ 14",     "cat": "news",    "url": "https://www.c14.co.il/news-sitemap.xml",              "fallback": "c14.co.il"},
-    {"id": "israelhayom","name": "ישראל היום",  "cat": "news",    "url": "https://www.israelhayom.co.il/rss.xml",               "fallback": "israelhayom.co.il/news",
+    {"id": "c14-news",    "name": "ערוץ 14", "name_en": "Channel 14",     "cat": "news",    "url": "https://www.c14.co.il/news-sitemap.xml",              "fallback": "c14.co.il"},
+    {"id": "israelhayom","name": "ישראל היום", "name_en": "Israel Hayom (Hebrew)",  "cat": "news",    "url": "https://www.israelhayom.co.il/rss.xml",               "fallback": "israelhayom.co.il/news",
      "only": ["israelhayom.co.il/news/"]},
 
-    {"id": "ims",         "name": "השירות המטאורולוגי", "cat": "weather", "url": "https://ims.gov.il/sites/default/files/ims_data/rss/forecast_country/rssForecastCountry_he.xml",
+    {"id": "ims",         "name": "השירות המטאורולוגי", "name_en": "Israel Meteorological Service", "cat": "weather", "url": "https://ims.gov.il/sites/default/files/ims_data/rss/forecast_country/rssForecastCountry_he.xml",
      "feeds": [
        {"tags": [], "url": "https://ims.gov.il/sites/default/files/ims_data/rss/alert/rssAlert_general_country_he.xml"}
      ]},
@@ -115,7 +115,7 @@
        {"tags": [], "url": "https://www.ynet.co.il/Integration/StoryRss1854.xml"},
        {"tags": [], "url": "https://www.ynet.co.il/Integration/StoryRss187.xml"}
      ]},
-    {"id": "walla-weather", "name": "וואלה",     "cat": "weather", "match": true, "url": "https://rss.walla.co.il/feed/1",
+    {"id": "walla-weather", "name": "וואלה", "name_en": "Walla",     "cat": "weather", "match": true, "url": "https://rss.walla.co.il/feed/1",
      "feeds": [
        {"tags": [], "url": "https://rss.walla.co.il/feed/22"}
      ]},
@@ -124,16 +124,16 @@
        {"tags": [], "url": "https://rcs.mako.co.il/rss/news-israel.xml"},
        {"tags": [], "url": "https://rcs.mako.co.il/rss/news-weather.xml"}
      ]},
-    {"id": "israelhayom-weather", "name": "ישראל היום", "cat": "weather", "match": true, "url": "https://www.israelhayom.co.il/rss.xml",
+    {"id": "israelhayom-weather", "name": "ישראל היום", "name_en": "Israel Hayom (Hebrew)", "cat": "weather", "match": true, "url": "https://www.israelhayom.co.il/rss.xml",
      "only": ["israelhayom.co.il/news/"]},
 
     {"id": "one",         "name": "ONE",         "cat": "sport",   "url": "https://www.one.co.il/rss",                         "fallback": "one.co.il"},
-    {"id": "sport5",      "name": "ספורט 5",     "cat": "sport",   "url": "https://www.sport5.co.il/sitemap/articles/news-sitemap.xml",                                                    "fallback": "sport5.co.il"},
-    {"id": "sport1",      "name": "ספורט 1",     "cat": "sport",   "url": "",                                                    "fallback": "sport1.maariv.co.il"},
-    {"id": "israelhayom-sport", "name": "ישראל היום", "cat": "sport", "url": "https://www.israelhayom.co.il/rss.xml", "fallback": "israelhayom.co.il/sport",
+    {"id": "sport5",      "name": "ספורט 5", "name_en": "Sport 5",     "cat": "sport",   "url": "https://www.sport5.co.il/sitemap/articles/news-sitemap.xml",                                                    "fallback": "sport5.co.il"},
+    {"id": "sport1",      "name": "ספורט 1", "name_en": "Sport 1",     "cat": "sport",   "url": "",                                                    "fallback": "sport1.maariv.co.il"},
+    {"id": "israelhayom-sport", "name": "ישראל היום", "name_en": "Israel Hayom (Hebrew)", "cat": "sport", "url": "https://www.israelhayom.co.il/rss.xml", "fallback": "israelhayom.co.il/sport",
      "only": ["israelhayom.co.il/sport/"]},
-    {"id": "ynet-sport",  "name": "ynet ספורט",  "cat": "sport",   "url": "https://www.ynet.co.il/Integration/StoryRss3.xml",    "fallback": "ynet.co.il/sport"},
-    {"id": "walla-sport", "name": "וואלה ספורט", "cat": "sport",   "url": "https://rss.walla.co.il/feed/7",                      "fallback": "sports.walla.co.il",
+    {"id": "ynet-sport",  "name": "ynet ספורט", "name_en": "ynet Sport",  "cat": "sport",   "url": "https://www.ynet.co.il/Integration/StoryRss3.xml",    "fallback": "ynet.co.il/sport"},
+    {"id": "walla-sport", "name": "וואלה ספורט", "name_en": "Walla Sport", "cat": "sport",   "url": "https://rss.walla.co.il/feed/7",                      "fallback": "sports.walla.co.il",
      "feeds": [
        {"tags": ["football"],   "url": "https://rss.walla.co.il/feed/156"},
        {"tags": ["basketball"], "url": "https://rss.walla.co.il/feed/151"},
@@ -143,21 +143,21 @@
     {"id": "bbc-f1",      "name": "BBC F1",      "cat": "sport",   "url": "https://feeds.bbci.co.uk/sport/formula1/rss.xml",     "fallback": "", "lang": "en", "tags": ["formula"], "max": 15},
     {"id": "motorsport-f1", "name": "Motorsport.com", "cat": "sport", "url": "https://www.motorsport.com/rss/f1/news/",       "fallback": "", "lang": "en", "tags": ["formula"], "max": 15},
 
-    {"id": "calcalist",   "name": "כלכליסט",     "cat": "economy", "url": "", "fallback": "calcalist.co.il"},
-    {"id": "globes",      "name": "גלובס",       "cat": "economy", "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2", "fallback": "globes.co.il",
+    {"id": "calcalist",   "name": "כלכליסט", "name_en": "Calcalist",     "cat": "economy", "url": "", "fallback": "calcalist.co.il"},
+    {"id": "globes",      "name": "גלובס", "name_en": "Globes (Hebrew)",       "cat": "economy", "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2", "fallback": "globes.co.il",
      "feeds": [
        {"tags": ["capital"],    "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=585"},
        {"tags": ["capital"],    "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1225"},
        {"tags": ["realestate"], "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=607"},
        {"tags": ["hitech"],     "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=594"}
      ]},
-    {"id": "walla-money", "name": "וואלה כסף",   "cat": "economy", "url": "https://rss.walla.co.il/feed/3",                      "fallback": "finance.walla.co.il",
+    {"id": "walla-money", "name": "וואלה כסף", "name_en": "Walla Money",   "cat": "economy", "url": "https://rss.walla.co.il/feed/3",                      "fallback": "finance.walla.co.il",
      "feeds": [
        {"tags": ["consumer"],   "url": "https://rss.walla.co.il/feed/127"}
      ]},
-    {"id": "israelhayom-economy", "name": "ישראל היום", "cat": "economy", "url": "https://www.israelhayom.co.il/rss.xml", "fallback": "israelhayom.co.il/business",
+    {"id": "israelhayom-economy", "name": "ישראל היום", "name_en": "Israel Hayom (Hebrew)", "cat": "economy", "url": "https://www.israelhayom.co.il/rss.xml", "fallback": "israelhayom.co.il/business",
      "only": ["israelhayom.co.il/business/"]},
-    {"id": "bizportal",   "name": "ביזפורטל",    "cat": "economy", "url": "https://www.bizportal.co.il/sitemap.xml",                                                    "fallback": "bizportal.co.il"},
+    {"id": "bizportal",   "name": "ביזפורטל", "name_en": "Bizportal",    "cat": "economy", "url": "https://www.bizportal.co.il/sitemap.xml",                                                    "fallback": "bizportal.co.il"},
     {"id": "themarker",   "name": "TheMarker",   "cat": "economy", "url": "https://www.themarker.com/news-sitemap-content.xml",                                                    "fallback": "themarker.com"},
     {"id": "ice",         "name": "ice",         "cat": "economy", "url": "https://www.ice.co.il/rss",                         "fallback": "ice.co.il"},
 
@@ -165,16 +165,39 @@
      "feeds": [
        {"tags": ["science"], "url": "https://www.ynet.co.il/Integration/StoryRss2142.xml"}
      ]},
-    {"id": "geektime",    "name": "גיקטיים",      "cat": "tech",    "url": "https://www.geektime.co.il/feed/",                   "fallback": "geektime.co.il"},
-    {"id": "pc",          "name": "אנשים ומחשבים", "cat": "tech",   "url": "https://www.pc.co.il/feed/",                         "fallback": "pc.co.il"},
-    {"id": "walla-tech",  "name": "וואלה טק",     "cat": "tech",    "url": "https://rss.walla.co.il/feed/4",                     "fallback": "tech.walla.co.il"},
+    {"id": "geektime",    "name": "גיקטיים", "name_en": "Geektime",      "cat": "tech",    "url": "https://www.geektime.co.il/feed/",                   "fallback": "geektime.co.il"},
+    {"id": "pc",          "name": "אנשים ומחשבים", "name_en": "People & Computers", "cat": "tech",   "url": "https://www.pc.co.il/feed/",                         "fallback": "pc.co.il"},
+    {"id": "walla-tech",  "name": "וואלה טק", "name_en": "Walla Tech",     "cat": "tech",    "url": "https://rss.walla.co.il/feed/4",                     "fallback": "tech.walla.co.il"},
 
     {"id": "ynet-culture", "name": "ynet",        "cat": "culture", "url": "https://www.ynet.co.il/Integration/StoryRss538.xml",  "fallback": "ynet.co.il/entertainment"},
     {"id": "mako-celebs", "name": "mako",         "cat": "culture", "url": "https://rcs.mako.co.il/rss/entertainment-celebs.xml", "fallback": "", "tags": ["gossip"]},
-    {"id": "walla-celebs", "name": "וואלה",       "cat": "culture", "url": "",                                                    "fallback": "celebs.walla.co.il"},
+    {"id": "walla-celebs", "name": "וואלה", "name_en": "Walla",       "cat": "culture", "url": "",                                                    "fallback": "celebs.walla.co.il"},
 
     {"id": "yahoo-fin",   "name": "Yahoo Finance",     "cat": "world", "url": "", "fallback": "finance.yahoo.com", "lang": "en"},
     {"id": "yahoo-mkt",   "name": "Yahoo – Markets",   "cat": "world", "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,%5EIXIC,%5EDJI&region=US&lang=en-US", "fallback": "finance.yahoo.com", "lang": "en"},
-    {"id": "yahoo-top",   "name": "Yahoo News",        "cat": "world", "url": "https://news.yahoo.com/rss/topstories", "fallback": "", "lang": "en"}
+    {"id": "yahoo-top",   "name": "Yahoo News",        "cat": "world", "url": "https://news.yahoo.com/rss/topstories", "fallback": "", "lang": "en"},
+    {"id": "blick",       "name": "Blick",             "cat": "world", "url": "https://www.blick.ch/rss.xml", "fallback": "blick.ch", "lang": "de"},
+
+    {"id": "toi-live",    "name": "Times of Israel",   "cat": "flash",   "ui": "en", "lang": "en", "url": "https://www.timesofisrael.com/feed/?post_type=liveblog_entry", "fallback": ""},
+    {"id": "toi-news",    "name": "Times of Israel",   "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.timesofisrael.com/feed/", "fallback": "timesofisrael.com",
+     "feeds": [
+       {"tags": [], "url": "https://www.timesofisrael.com/israel-inside/feed/"},
+       {"tags": [], "url": "https://www.timesofisrael.com/israel-and-the-region/feed/"}
+     ]},
+    {"id": "jpost-news",  "name": "Jerusalem Post",    "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.jpost.com/rss/rssfeedsisraelnews.aspx", "fallback": "jpost.com",
+     "feeds": [
+       {"tags": [],        "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx"},
+       {"tags": ["world"], "url": "https://www.jpost.com/rss/rssfeedsmiddleeastnews.aspx"}
+     ]},
+    {"id": "ynetnews",    "name": "Ynetnews",          "cat": "news",    "ui": "en", "lang": "en", "url": "", "fallback": "ynetnews.com"},
+    {"id": "i24news",     "name": "i24NEWS",           "cat": "news",    "ui": "en", "lang": "en", "url": "", "fallback": "i24news.tv/en"},
+    {"id": "inn",         "name": "Israel National News", "cat": "news", "ui": "en", "lang": "en", "url": "https://www.israelnationalnews.com/Rss.aspx?act=.1", "fallback": "israelnationalnews.com"},
+    {"id": "israelhayom-en", "name": "Israel Hayom",   "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.israelhayom.com/feed/", "fallback": "israelhayom.com"},
+    {"id": "jns",         "name": "JNS",               "cat": "news",    "ui": "en", "lang": "en", "url": "https://www.jns.org/feed/", "fallback": "jns.org"},
+    {"id": "jpost-sport", "name": "Jerusalem Post",    "cat": "sport",   "ui": "en", "lang": "en", "url": "https://www.jpost.com/rss/rssfeedssports.aspx", "fallback": ""},
+    {"id": "globes-en",   "name": "Globes",            "cat": "economy", "ui": "en", "lang": "en", "url": "https://en.globes.co.il/WebService/Rss/RssFeeder.asmx/FeederNode?iID=1725", "fallback": "en.globes.co.il"},
+    {"id": "toi-tech",    "name": "Times of Israel",   "cat": "tech",    "ui": "en", "lang": "en", "url": "https://www.timesofisrael.com/tech-israel/feed/", "fallback": ""},
+    {"id": "ctech",       "name": "CTech",             "cat": "tech",    "ui": "en", "lang": "en", "url": "", "fallback": "calcalistech.com"},
+    {"id": "jpost-culture", "name": "Jerusalem Post",  "cat": "culture", "ui": "en", "lang": "en", "url": "https://www.jpost.com/rss/rssfeedsculture.aspx", "fallback": ""}
   ]
 }

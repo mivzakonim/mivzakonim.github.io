@@ -94,9 +94,10 @@
   .seg button[aria-pressed="true"]{background:var(--card);box-shadow:var(--shadow);font-weight:700}
   .sw{appearance:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:0 0 auto;transition:.2s}
   .sw:checked{background:var(--brand)}
-  .sw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
-  .sw:checked::after{right:21px}
+  .sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+  .sw:checked::after{inset-inline-start:21px}
   .bad{color:#d14;font-size:12px}
+  .row .hint{color:var(--muted);font-size:12.5px}
   .done{display:block;width:100%;margin-top:18px;padding:12px;border-radius:12px;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:16px}
   /* header color picker */
   .swatches{display:flex;flex-wrap:wrap;gap:10px;padding:2px 0 12px;border-bottom:1px solid var(--line)}
@@ -112,34 +113,37 @@
 <body>
 <header>
   <div class="bar">
-    <h1>מבזקונים <small id="updated"></small></h1>
-    <button class="icon-btn" id="btnSearch" aria-label="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-    <button class="icon-btn" id="btnRefresh" aria-label="רענון"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button>
-    <button class="icon-btn" id="btnSettings" aria-label="הגדרות"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <h1><span data-t="app">מבזקונים</span> <small id="updated"></small></h1>
+    <button class="icon-btn" id="btnSearch" data-t-aria="search" aria-label="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon-btn" id="btnRefresh" data-t-aria="refresh" aria-label="רענון"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button>
+    <button class="icon-btn" id="btnSettings" data-t-aria="settings" aria-label="הגדרות"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
-  <div class="search" id="searchBox"><input id="q" type="search" placeholder="חיפוש בכל הכתבות…" autocomplete="off"></div>
+  <div class="search" id="searchBox"><input id="q" type="search" data-t-ph="searchPh" placeholder="חיפוש בכל הכתבות…" autocomplete="off"></div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <div class="submenu" id="subMenu" hidden></div>
 </header>
 
 <div class="chips" id="chips"></div>
-<div class="pager"><main id="list"><div class="empty">טוען כתבות…</div></main></div>
+<div class="pager"><main id="list"><div class="empty" data-t="loading">טוען כתבות…</div></main></div>
 
 <div class="sheet-bg" id="sheetBg"></div>
-<section class="sheet" id="sheet" aria-label="הגדרות">
+<section class="sheet" id="sheet" data-t-aria="settings" aria-label="הגדרות">
   <div class="grab"></div>
-  <h2>הגדרות</h2>
-  <h3>תצוגה</h3>
-  <div class="row"><label for="setImg">הצג תמונות</label><input type="checkbox" class="sw" id="setImg"></div>
-  <div class="row"><span>אורך תקציר</span><div class="seg" id="setDesc"></div></div>
-  <div class="row"><span>כמות כתבות בכל קטגוריה</span><div class="seg" id="setCount"></div></div>
-  <div class="row"><span>ערכת צבעים</span><div class="seg" id="setTheme"></div></div>
-  <div class="row" style="border-bottom:0;padding-bottom:6px"><span>צבע רקע</span></div>
-  <div class="swatches" id="setAccent" role="group" aria-label="צבע רקע"></div>
-  <div class="row"><span>גודל טקסט</span><div class="seg" id="setFont"></div></div>
-  <h3>ערוצי חדשות</h3>
+  <h2 data-t="settings">הגדרות</h2>
+  <!-- bilingual on purpose: someone who can't read the current language can still find it -->
+  <div class="row"><span>שפה · Language</span><div class="seg" id="setLang"></div></div>
+  <div class="row" id="rowHeInEn"><label for="setHeInEn"><span data-t="heInEn"></span><br><small class="hint" data-t="heInEnHint"></small></label><input type="checkbox" class="sw" id="setHeInEn"></div>
+  <h3 data-t="display">תצוגה</h3>
+  <div class="row"><label for="setImg" data-t="showImg">הצג תמונות</label><input type="checkbox" class="sw" id="setImg"></div>
+  <div class="row"><span data-t="descLen">אורך תקציר</span><div class="seg" id="setDesc"></div></div>
+  <div class="row"><span data-t="count">כמות כתבות בכל קטגוריה</span><div class="seg" id="setCount"></div></div>
+  <div class="row"><span data-t="theme">ערכת צבעים</span><div class="seg" id="setTheme"></div></div>
+  <div class="row" style="border-bottom:0;padding-bottom:6px"><span data-t="accent">צבע רקע</span></div>
+  <div class="swatches" id="setAccent" role="group" data-t-aria="accent" aria-label="צבע רקע"></div>
+  <div class="row"><span data-t="font">גודל טקסט</span><div class="seg" id="setFont"></div></div>
+  <h3 data-t="sources">ערוצי חדשות</h3>
   <div id="srcList"></div>
-  <button class="done" id="btnDone">סיום</button>
+  <button class="done" id="btnDone" data-t="done">סיום</button>
 </section>
 <div class="toast" id="toast"></div>
 
@@ -155,7 +159,7 @@
   };
   const S = Object.assign({
     tab: "news", showImg: true, descLen: 80, count: 200, theme: "auto", font: 100, accent: "red",
-    disabled: [], chip: {}, subs: {},
+    disabled: [], chip: {}, subs: {}, lang: "he", heInEn: false,
   }, store.get("settings", {}));
   if (!S.subs || typeof S.subs !== "object") S.subs = {};
   if (!S.chip || typeof S.chip !== "object") S.chip = {};
@@ -172,19 +176,75 @@
   let DATA = null, shown = 60, query = "";
   const $ = id => document.getElementById(id);
 
+  // ---------- language ----------
+  // Hebrew (right to left) or English (left to right). In English the app shows the English-language
+  // sources (and other non-Hebrew ones such as Blick); Hebrew sources can be added, and their articles
+  // then open through Google Translate.
+  const STR = {
+    he: {
+      app: "מבזקונים", search: "חיפוש", refresh: "רענון", settings: "הגדרות", searchPh: "חיפוש בכל הכתבות…",
+      loading: "טוען כתבות…", display: "תצוגה", showImg: "הצג תמונות", descLen: "אורך תקציר",
+      count: "כמות כתבות בכל קטגוריה", theme: "ערכת צבעים", accent: "צבע רקע", font: "גודל טקסט",
+      sources: "ערוצי חדשות", done: "סיום", heInEn: "", heInEnHint: "", saved: "שמורים ★", all: "הכל",
+      topics: n => n + " נושאים", menuHint: "בחרו נושא אחד או כמה. הבחירה נשמרת.", updated: "עודכן",
+      offline: "אין חיבור – מציג את הכתבות האחרונות שנטענו", cantLoad: "לא ניתן לטעון כתבות",
+      loadFail: "לא ניתן לטעון כתבות כרגע.<br>בדקו את החיבור ונסו לרענן.",
+      noSaved: "עוד לא שמרתם כתבות.<br>לחצו על ☆ ליד כתבה כדי לשמור אותה כאן.", none: "לא נמצאו כתבות",
+      more: n => `עוד כתבות (${n})`, dataAt: "המידע עודכן ", unavailable: "לא זמין כרגע",
+      save: "שמור", share: "שתף", unsaved: "הוסר מהשמורים", savedToast: "נשמר ★", copied: "הקישור הועתק",
+      descOpts: ["ללא", "קצר", "בינוני", "מלא"], themeOpts: ["אוטומטי", "בהיר", "כהה"], fontOpts: ["קטן", "רגיל", "גדול"],
+      now: "עכשיו", min: m => `לפני ${m} דק׳`, hour: h => h === 1 ? "לפני שעה" : h === 2 ? "לפני שעתיים" : `לפני ${h} שעות`,
+    },
+    en: {
+      app: "Mivzakonim", search: "Search", refresh: "Refresh", settings: "Settings", searchPh: "Search all articles…",
+      loading: "Loading articles…", display: "Display", showImg: "Show images", descLen: "Summary length",
+      count: "Articles per category", theme: "Theme", accent: "Header color", font: "Text size",
+      sources: "News sources", done: "Done", heInEn: "Also show Hebrew sources",
+      heInEnHint: "Their headlines stay in Hebrew; articles open translated into English.", saved: "Saved ★", all: "All",
+      topics: n => n + " topics", menuHint: "Pick one topic or more. Your choice is kept.", updated: "Updated",
+      offline: "No connection – showing the last articles loaded", cantLoad: "Can't load articles",
+      loadFail: "Can't load articles right now.<br>Check your connection and refresh.",
+      noSaved: "No saved articles yet.<br>Tap ☆ next to an article to keep it here.", none: "No articles found",
+      more: n => `More articles (${n})`, dataAt: "Updated ", unavailable: "unavailable right now",
+      save: "Save", share: "Share", unsaved: "Removed from saved", savedToast: "Saved ★", copied: "Link copied",
+      descOpts: ["None", "Short", "Medium", "Full"], themeOpts: ["Auto", "Light", "Dark"], fontOpts: ["Small", "Normal", "Large"],
+      now: "just now", min: m => `${m} min ago`, hour: h => h === 1 ? "1 hr ago" : `${h} hrs ago`,
+    },
+  };
+  const EN = () => S.lang === "en";
+  const t = k => (STR[S.lang] || STR.he)[k];
+  const locale = () => EN() ? "en-GB" : "he-IL";
+  const nameOf = x => (EN() && x?.name_en) || x?.name || "";
+  function applyLang() {
+    const el = document.documentElement;
+    el.lang = EN() ? "en" : "he";
+    el.dir = EN() ? "ltr" : "rtl";
+    document.title = t("app");
+    document.querySelectorAll("[data-t]").forEach(n => n.textContent = t(n.dataset.t));
+    document.querySelectorAll("[data-t-aria]").forEach(n => n.setAttribute("aria-label", t(n.dataset.tAria)));
+    document.querySelectorAll("[data-t-ph]").forEach(n => n.placeholder = t(n.dataset.tPh));
+    $("rowHeInEn").hidden = !EN();
+  }
+  // which sources this language shows: Hebrew hides the English-only ones (ui "en");
+  // English shows the non-Hebrew ones, plus the Hebrew ones if asked for
+  const inLang = s => EN() ? (s.lang && s.lang !== "he") || S.heInEn : s.ui !== "en";
+  // a Hebrew article opened in English mode goes through Google Translate
+  const articleUrl = i => EN() && isHebrew(i.title)
+    ? "https://translate.google.com/translate?sl=iw&tl=en&hl=en&u=" + encodeURIComponent(i.link) : i.link;
+
   // ---------- theme ----------
   // header colors: background, text on it, source-name color on light / dark cards, status bar in dark mode.
   // Light colors (orange, yellow, light blue, light green) get dark text; every pair is at least
   // 4.5:1 contrast (WCAG AA for normal text), as are the source names on light and dark cards.
   const ACCENTS = {
-    red:       { name: "אדום",      bg: "#c8102e", ink: "#fff",    text: "#c8102e", textDark: "#ff6b7f", bar: "#8f0b21" },
-    orange:    { name: "כתום",      bg: "#f97316", ink: "#1a1a1a", text: "#c2410c", textDark: "#ff9a5c", bar: "#c2540a" },
-    yellow:    { name: "צהוב",      bg: "#f5c518", ink: "#1a1a1a", text: "#9a6b00", textDark: "#ffd43b", bar: "#b38f0f" },
-    blue:      { name: "כחול",      bg: "#1d4ed8", ink: "#fff",    text: "#1d4ed8", textDark: "#7aa2ff", bar: "#163c9e" },
-    sky:       { name: "תכלת",      bg: "#38bdf8", ink: "#0b1f2e", text: "#0369a1", textDark: "#5cc8ff", bar: "#0284c7" },
-    lightgreen:{ name: "ירוק בהיר", bg: "#7cc242", ink: "#10240a", text: "#3d7a14", textDark: "#9be36a", bar: "#5a8f2f" },
-    darkgreen: { name: "ירוק כהה",  bg: "#166534", ink: "#fff",    text: "#166534", textDark: "#5fd38d", bar: "#0f4a25" },
-    purple:    { name: "סגול",      bg: "#7e22ce", ink: "#fff",    text: "#7e22ce", textDark: "#c48cff", bar: "#5b189a" },
+    red:       { name: "אדום",      en: "Red",      bg: "#c8102e", ink: "#fff",    text: "#c8102e", textDark: "#ff6b7f", bar: "#8f0b21" },
+    orange:    { name: "כתום",      en: "Orange",      bg: "#f97316", ink: "#1a1a1a", text: "#c2410c", textDark: "#ff9a5c", bar: "#c2540a" },
+    yellow:    { name: "צהוב",      en: "Yellow",      bg: "#f5c518", ink: "#1a1a1a", text: "#9a6b00", textDark: "#ffd43b", bar: "#b38f0f" },
+    blue:      { name: "כחול",      en: "Blue",      bg: "#1d4ed8", ink: "#fff",    text: "#1d4ed8", textDark: "#7aa2ff", bar: "#163c9e" },
+    sky:       { name: "תכלת",      en: "Light blue",      bg: "#38bdf8", ink: "#0b1f2e", text: "#0369a1", textDark: "#5cc8ff", bar: "#0284c7" },
+    lightgreen:{ name: "ירוק בהיר", en: "Light green", bg: "#7cc242", ink: "#10240a", text: "#3d7a14", textDark: "#9be36a", bar: "#5a8f2f" },
+    darkgreen: { name: "ירוק כהה",  en: "Dark green",  bg: "#166534", ink: "#fff",    text: "#166534", textDark: "#5fd38d", bar: "#0f4a25" },
+    purple:    { name: "סגול",      en: "Purple",      bg: "#7e22ce", ink: "#fff",    text: "#7e22ce", textDark: "#c48cff", bar: "#5b189a" },
   };
   function applyTheme() {
     const dark = S.theme === "dark" || (S.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
@@ -206,13 +266,13 @@
   function ago(ts) {
     if (!ts) return "";
     const m = Math.max(0, Math.round((Date.now() / 1000 - ts) / 60));
-    if (m < 1) return "עכשיו";
-    if (m < 60) return `לפני ${m} דק׳`;
+    if (m < 1) return t("now");
+    if (m < 60) return t("min")(m);
     const h = Math.round(m / 60);
-    if (h < 24) return h === 1 ? "לפני שעה" : h === 2 ? "לפני שעתיים" : `לפני ${h} שעות`;
+    if (h < 24) return t("hour")(h);
     const d = new Date(ts * 1000);
-    return d.toLocaleDateString("he-IL", { day: "numeric", month: "numeric" }) + " " +
-           d.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
+    return d.toLocaleDateString(locale(), { day: "numeric", month: "numeric" }) + " " +
+           d.toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" });
   }
   const isHebrew = s => /[֐-׿]/.test(s || "");
   let toastT;
@@ -227,10 +287,10 @@
       if (!r.ok) throw new Error(r.status);
       DATA = await r.json();
       store.set("cache", DATA);
-      if (manual) toast("עודכן");
+      if (manual) toast(t("updated"));
     } catch (e) {
       if (!DATA) DATA = store.get("cache", null);
-      if (manual || !DATA) toast(DATA ? "אין חיבור – מציג את הכתבות האחרונות שנטענו" : "לא ניתן לטעון כתבות");
+      if (manual || !DATA) toast(DATA ? t("offline") : t("cantLoad"));
     } finally {
       btn.classList.remove("spin");
     }
@@ -239,7 +299,8 @@
 
   // ---------- render ----------
   function tabsList() {
-    return [...(DATA?.categories || []), { id: "saved", name: "שמורים ★" }];
+    const cats = (DATA?.categories || []).filter(c => (DATA.sources || []).some(s => s.cat === c.id && inLang(s)));
+    return [...cats, { id: "saved", name: t("saved") }];
   }
   // topics of a tab, e.g. football / basketball; old cached data has none
   const subsOf = tab => (DATA?.categories || []).find(c => c.id === tab)?.subs || [];
@@ -257,9 +318,9 @@
     const open = !$("subMenu").hidden;
     nav.innerHTML = tabsList().map(c => {
       const subs = subsOf(c.id), picked = pickedSubs(c.id);
-      const label = !picked ? "" : picked.length === 1 ? subs.find(x => x.id === picked[0]).name : picked.length + " נושאים";
+      const label = !picked ? "" : picked.length === 1 ? nameOf(subs.find(x => x.id === picked[0])) : t("topics")(picked.length);
       return `<button class="tab" role="tab" data-id="${c.id}" aria-selected="${c.id === S.tab}"` +
-        (subs.length ? ` aria-haspopup="true" aria-expanded="${open && c.id === S.tab}"` : "") + `>${esc(c.name)}` +
+        (subs.length ? ` aria-haspopup="true" aria-expanded="${open && c.id === S.tab}"` : "") + `>${esc(nameOf(c))}` +
         (label ? ` <span class="picked">· ${esc(label)}</span>` : "") +
         (subs.length ? `<span class="caret" aria-hidden="true">▾</span>` : "") + `</button>`;
     }).join("");
@@ -276,9 +337,9 @@
     const subs = subsOf(S.tab);
     if (!subs.length || S.tab === "saved") { el.hidden = true; return; }
     const picked = pickedSubs(S.tab) || [];
-    el.innerHTML = `<p class="hint">בחרו נושא אחד או כמה. הבחירה נשמרת.</p><div class="opts" role="group">` +
-      `<button class="chip" data-sub="all" role="checkbox" aria-checked="${!picked.length}">הכל</button>` +
-      subs.map(x => `<button class="chip" data-sub="${x.id}" role="checkbox" aria-checked="${picked.includes(x.id)}">${esc(x.name)}</button>`).join("") +
+    el.innerHTML = `<p class="hint">${t("menuHint")}</p><div class="opts" role="group">` +
+      `<button class="chip" data-sub="all" role="checkbox" aria-checked="${!picked.length}">${t("all")}</button>` +
+      subs.map(x => `<button class="chip" data-sub="${x.id}" role="checkbox" aria-checked="${picked.includes(x.id)}">${esc(nameOf(x))}</button>`).join("") +
       `</div>`;
   }
   function openMenu(on) {
@@ -287,7 +348,7 @@
     renderTabs(true);
   }
   function catSources() {
-    return (DATA?.sources || []).filter(s => s.cat === S.tab && !S.disabled.includes(s.id) && s.ok);
+    return (DATA?.sources || []).filter(s => s.cat === S.tab && inLang(s) && !S.disabled.includes(s.id) && s.ok);
   }
   function renderChips() {
     const el = $("chips");
@@ -295,15 +356,15 @@
     const list = catSources();
     if (list.length < 2) { el.style.display = "none"; return; }
     el.style.display = "";
-    const cur = S.chip[S.tab] || "all";
-    el.innerHTML = `<button class="chip" data-id="all" aria-pressed="${cur === "all"}">הכל</button>` +
-      list.map(s => `<button class="chip" data-id="${s.id}" aria-pressed="${cur === s.id}">${esc(s.name)}</button>`).join("");
+    const cur = list.some(s => s.id === S.chip[S.tab]) ? S.chip[S.tab] : "all";
+    el.innerHTML = `<button class="chip" data-id="all" aria-pressed="${cur === "all"}">${t("all")}</button>` +
+      list.map(s => `<button class="chip" data-id="${s.id}" aria-pressed="${cur === s.id}">${esc(nameOf(s))}</button>`).join("");
   }
   function currentItems() {
     if (!DATA) return [];
     let items;
     if (S.tab === "saved" && !query) return saved;
-    const enabled = new Set((DATA.sources || []).filter(s => !S.disabled.includes(s.id)).map(s => s.id));
+    const enabled = new Set((DATA.sources || []).filter(s => inLang(s) && !S.disabled.includes(s.id)).map(s => s.id));
     items = DATA.items.filter(i => enabled.has(i.src));
     if (query) {
       const q = query.toLowerCase();
@@ -312,14 +373,14 @@
     }
     const cats = new Set(DATA.sources.filter(s => s.cat === S.tab).map(s => s.id));
     const chip = S.chip[S.tab];
-    items = items.filter(i => cats.has(i.src) && (!chip || chip === "all" || i.src === chip));
+    const chipOn = chip && chip !== "all" && enabled.has(chip);   // a chip of a source this language hides counts as "all"
+    items = items.filter(i => cats.has(i.src) && (!chipOn || i.src === chip));
     const picked = pickedSubs(S.tab);
     if (picked) items = items.filter(i => (i.tags?.length ? i.tags : ["other"]).some(t => picked.includes(t)));
     return items.sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, S.count);
   }
   function cardHTML(i) {
     const src = srcById(i.src);
-    const ltr = !isHebrew(i.title);
     let desc = i.desc || "";
     if (S.descLen === 0) desc = "";
     // short (80) = about 4 lines, medium (160) = about 8 lines; the CSS line limit does the real cut
@@ -328,16 +389,16 @@
     if (cap && desc.length > cap) desc = desc.slice(0, cap).replace(/\s+\S*$/, "") + "…";
     const isSaved = saved.some(s => s.link === i.link);
     const img = S.showImg && i.img ? `<img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="${esc(i.img)}" alt="" onerror="this.remove()">` : "";
-    return `<article class="card" ${ltr ? 'dir="ltr"' : ""} data-link="${esc(i.link)}">
+    return `<article class="card" dir="${isHebrew(i.title) ? "rtl" : "ltr"}" data-link="${esc(i.link)}">
       <div class="aside">
       ${img}
       <div class="actions">
-        <button class="act ${isSaved ? "on" : ""}" data-act="save" aria-label="שמור"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>
-        <button class="act" data-act="share" aria-label="שתף"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+        <button class="act ${isSaved ? "on" : ""}" data-act="save" aria-label="${t("save")}"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></button>
+        <button class="act" data-act="share" aria-label="${t("share")}"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
       </div>
       </div>
-      <a class="body" href="${esc(i.link)}" target="_blank" rel="noopener">
-        <div class="meta"><span class="src">${esc(src.name)}</span><span>${ago(i.date)}</span></div>
+      <a class="body" href="${esc(articleUrl(i))}" target="_blank" rel="noopener">
+        <div class="meta"><span class="src">${esc(nameOf(src))}</span><span>${ago(i.date)}</span></div>
         <h2 class="title">${esc(i.title)}</h2>
         ${desc ? `<p class="desc"${lines ? ` data-lines style="--lines:${lines}"` : ""}>${esc(desc)}</p>` : ""}
       </a>
@@ -346,14 +407,14 @@
   function renderList() {
     const items = currentItems();
     const el = $("list");
-    if (!DATA) { el.innerHTML = `<div class="empty">לא ניתן לטעון כתבות כרגע.<br>בדקו את החיבור ונסו לרענן.</div>`; return; }
+    if (!DATA) { el.innerHTML = `<div class="empty">${t("loadFail")}</div>`; return; }
     if (!items.length) {
-      el.innerHTML = `<div class="empty">${S.tab === "saved" && !query ? "עוד לא שמרתם כתבות.<br>לחצו על ☆ ליד כתבה כדי לשמור אותה כאן." : "לא נמצאו כתבות"}</div>`;
+      el.innerHTML = `<div class="empty">${S.tab === "saved" && !query ? t("noSaved") : t("none")}</div>`;
       return;
     }
     el.innerHTML = items.slice(0, shown).map(cardHTML).join("") +
-      (items.length > shown ? `<button class="more" id="more">עוד כתבות (${items.length - shown})</button>` : "") +
-      `<div class="status">${DATA.updated ? "המידע עודכן " + ago(DATA.updated) : ""}</div>`;
+      (items.length > shown ? `<button class="more" id="more">${t("more")(items.length - shown)}</button>` : "") +
+      `<div class="status">${DATA.updated ? t("dataAt") + ago(DATA.updated) : ""}</div>`;
     markCut();
   }
   // show "…" on summaries that the line limit cut short
@@ -363,9 +424,11 @@
   let cutFrame = 0;
   addEventListener("resize", () => { cancelAnimationFrame(cutFrame); cutFrame = requestAnimationFrame(markCut); });
   function renderUpdated() {
-    $("updated").textContent = DATA?.updated ? "· " + new Date(DATA.updated * 1000).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" }) : "";
+    $("updated").textContent = DATA?.updated ? "· " + new Date(DATA.updated * 1000).toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" }) : "";
   }
-  function renderAll(animate) { if (!$("subMenu").hidden) renderMenu(); renderTabs(animate); renderChips(); renderList(); renderUpdated(); }
+  function renderAll(animate) {
+    if (DATA && !tabsList().some(c => c.id === S.tab)) S.tab = "news";
+    if (!$("subMenu").hidden) renderMenu(); renderTabs(animate); renderChips(); renderList(); renderUpdated(); }
 
   // ---------- events ----------
   $("tabs").addEventListener("click", e => {
@@ -383,8 +446,8 @@
     renderAll(true); scrollTo({ top: 0 });
   }
 
-  // swiping the page sideways moves between tabs. The tabs run right to left (RTL),
-  // so dragging left-to-right shows the next tab and right-to-left the previous one.
+  // swiping the page sideways moves between tabs. In Hebrew the tabs run right to left, so dragging
+  // left-to-right shows the next tab; in English they run left to right, so it's the other way round.
   (() => {
     const list = $("list");
     let x0, y0, t0, axis = null, dx = 0;
@@ -408,7 +471,8 @@
       if (axis !== "x") return;
       dx = mx;
       const tabs = tabsList(), i = tabs.findIndex(c => c.id === S.tab);
-      const edge = dx > 0 ? i >= tabs.length - 1 : i <= 0;   // no tab in that direction
+      const fwd = EN() ? dx < 0 : dx > 0;
+      const edge = fwd ? i >= tabs.length - 1 : i <= 0;   // no tab in that direction
       list.style.transition = "none";
       list.style.transform = `translateX(${edge ? dx / 4 : dx}px)`;
     }, { passive: true });
@@ -417,7 +481,7 @@
       x0 = null;
       const tabs = tabsList(), i = tabs.findIndex(c => c.id === S.tab);
       const fast = Math.abs(dx) > 40 && Date.now() - t0 < 300;
-      const next = i + (dx > 0 ? 1 : -1);
+      const next = i + ((EN() ? dx < 0 : dx > 0) ? 1 : -1);
       if ((Math.abs(dx) < document.documentElement.clientWidth * 0.25 && !fast) || next < 0 || next >= tabs.length) { reset(); return; }
       // slide the old list out, switch, and slide the new one in from the other side
       const w = document.documentElement.clientWidth, dir = dx > 0 ? 1 : -1;
@@ -463,14 +527,14 @@
     if (!item) return;
     if (b.dataset.act === "save") {
       const idx = saved.findIndex(s => s.link === link);
-      if (idx >= 0) { saved.splice(idx, 1); toast("הוסר מהשמורים"); }
-      else { saved.unshift(item); toast("נשמר ★"); }
+      if (idx >= 0) { saved.splice(idx, 1); toast(t("unsaved")); }
+      else { saved.unshift(item); toast(t("savedToast")); }
       store.set("saved", saved);
       if (S.tab === "saved") renderList(); else b.classList.toggle("on");
     } else {
       try {
         if (navigator.share) await navigator.share({ title: item.title, url: item.link });
-        else { await navigator.clipboard.writeText(item.link); toast("הקישור הועתק"); }
+        else { await navigator.clipboard.writeText(item.link); toast(t("copied")); }
       } catch {}
     }
   });
@@ -491,25 +555,32 @@
   }
   function openSettings() {
     $("setImg").checked = S.showImg;
-    seg("setDesc", [[0, "ללא"], [80, "קצר"], [160, "בינוני"], [-1, "מלא"]], "descLen");
+    $("setHeInEn").checked = S.heInEn;
+    seg("setLang", [["he", "עברית"], ["en", "English"]], "lang", () => { applyLang(); openSettings(); renderAll(); });
+    const o = (k, vals) => vals.map((v, n) => [v, t(k)[n]]);
+    seg("setDesc", o("descOpts", [0, 80, 160, -1]), "descLen");
     seg("setCount", [[50, "50"], [100, "100"], [200, "200"]], "count");
-    seg("setTheme", [["auto", "אוטומטי"], ["light", "בהיר"], ["dark", "כהה"]], "theme", applyTheme);
-    seg("setFont", [[90, "קטן"], [100, "רגיל"], [115, "גדול"]], "font", applyTheme);
+    seg("setTheme", o("themeOpts", ["auto", "light", "dark"]), "theme", applyTheme);
+    seg("setFont", o("fontOpts", [90, 100, 115]), "font", applyTheme);
     drawAccents();
+    drawSources();
+    $("sheet").classList.add("open"); $("sheetBg").classList.add("open");
+  }
+  function drawSources() {
     const cats = DATA?.categories || [];
     $("srcList").innerHTML = cats.map(c => {
-      const srcs = DATA.sources.filter(s => s.cat === c.id);
-      return `<div style="font-size:13px;color:var(--muted);margin:12px 0 0">${esc(c.name)}</div>` + srcs.map(s =>
-        `<div class="row"><label for="s_${s.id}">${esc(s.name)} ${s.ok ? "" : '<span class="bad">· לא זמין כרגע</span>'}</label>
+      const srcs = DATA.sources.filter(s => s.cat === c.id && inLang(s));
+      if (!srcs.length) return "";
+      return `<div style="font-size:13px;color:var(--muted);margin:12px 0 0">${esc(nameOf(c))}</div>` + srcs.map(s =>
+        `<div class="row"><label for="s_${s.id}">${esc(nameOf(s))} ${s.ok ? "" : `<span class="bad">· ${t("unavailable")}</span>`}</label>
          <input type="checkbox" class="sw" id="s_${s.id}" data-src="${s.id}" ${S.disabled.includes(s.id) ? "" : "checked"}></div>`).join("");
     }).join("");
-    $("sheet").classList.add("open"); $("sheetBg").classList.add("open");
   }
   function closeSettings() { $("sheet").classList.remove("open"); $("sheetBg").classList.remove("open"); renderAll(); }
   function drawAccents() {
     const cur = ACCENTS[S.accent] ? S.accent : "red";
     $("setAccent").innerHTML = Object.entries(ACCENTS).map(([id, a]) =>
-      `<button class="swatch" data-accent="${id}" style="--c:${a.bg};--ink:${a.ink}" aria-label="${a.name}" title="${a.name}" aria-pressed="${id === cur}"></button>`).join("");
+      `<button class="swatch" data-accent="${id}" style="--c:${a.bg};--ink:${a.ink}" aria-label="${EN() ? a.en : a.name}" title="${EN() ? a.en : a.name}" aria-pressed="${id === cur}"></button>`).join("");
   }
   $("setAccent").onclick = e => {
     const b = e.target.closest("[data-accent]"); if (!b) return;
@@ -519,6 +590,7 @@
   $("btnDone").onclick = closeSettings;
   $("sheetBg").onclick = closeSettings;
   $("setImg").onchange = e => { S.showImg = e.target.checked; save(); renderList(); };
+  $("setHeInEn").onchange = e => { S.heInEn = e.target.checked; save(); drawSources(); renderAll(); };
   $("srcList").addEventListener("change", e => {
     const id = e.target.dataset.src; if (!id) return;
     S.disabled = S.disabled.filter(x => x !== id);
@@ -527,6 +599,7 @@
   });
 
   // ---------- start ----------
+  applyLang();
   DATA = store.get("cache", null);
   if (DATA) renderAll();
   load(false);
