@@ -274,6 +274,8 @@ def thumb(img):
     """
     if "images.jpost.com/" in img:
         return re.sub(r"h_\d+,w_\d+", "h_140,w_184", img)
+    if "cdn.i24news.tv/" in img and "?" not in img:
+        return img + "?width=240"   # i24NEWS sends 2000px originals (~140 KB); this is ~6 KB
     return img
 
 
