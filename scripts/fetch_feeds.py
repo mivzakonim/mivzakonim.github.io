@@ -375,7 +375,7 @@ def tag_item(item, rules):
         item["tags"] = sorted(tags)
 
 
-PAGE_IMG_MAX = 20   # article pages read per run for "page_img" sources; the rest wait for the next run
+PAGE_IMG_MAX = 20   # article pages read per run for each "page_img" source; the rest wait for the next run
 OG_IMAGE = re.compile(r"""<meta[^>]+(?:property=["']og:image["'][^>]+content=["']([^"']+)|content=["']([^"']+)["'][^>]+property=["']og:image["'])""", re.I)
 
 
@@ -417,13 +417,15 @@ def add_page_images(items, prev_items):
     run reads only the pages of new articles.
     """
     known = {i["link"]: i["img"] for i in prev_items if i.get("img")}
-    todo = []
+    todo, per_src = [], {}
     for i in items:
         if not i["img"]:
             i["img"] = known.get(i["link"], "")
-            if not i["img"]:
-                todo.append(i)
-    todo = todo[:PAGE_IMG_MAX]
+            # a Google News link is a redirect, not the article page: nothing to read there
+            if not i["img"] and "news.google.com/" not in i["link"]:
+                per_src[i["src"]] = per_src.get(i["src"], 0) + 1
+                if per_src[i["src"]] <= PAGE_IMG_MAX:
+                    todo.append(i)
     with ThreadPoolExecutor(max_workers=4) as ex:
         for i, img in zip(todo, ex.map(lambda i: page_image(i["link"]), todo)):
             i["img"] = img
