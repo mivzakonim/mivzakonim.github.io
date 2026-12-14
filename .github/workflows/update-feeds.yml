@@ -12,7 +12,7 @@ on:
     branches: [main]          # any change to the site is published right away
 
 permissions:
-  contents: read
+  contents: write   # only for the empty "redeploy" commit when the live site is stuck (see the last step)
   pages: write
   id-token: write
 
@@ -50,3 +50,31 @@ jobs:
       - id: deploy_retry
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
+      # On 2026-12-14 Pages kept serving one build for ~9 hours while every deploy of the same
+      # commit "succeeded". A new commit unstuck it. So: if the live feeds.json is old, add an
+      # empty commit (the next run deploys a new version) and fail this run, which emails the owner.
+      # A push made with GITHUB_TOKEN doesn't start a new run; the next cron-job.org call does.
+      - name: Check that the live site is fresh
+        env:
+          MAX_AGE_MIN: "20"
+        run: |
+          sleep 20
+          updated=$(curl -sf --max-time 20 "https://mivzakonim.github.io/data/feeds.json?cb=$(date +%s)" \
+            | python -c "import json,sys; print(int(json.load(sys.stdin)['updated']))") || {
+            echo "::warning::Could not read the live feeds.json; skipping the check"; exit 0; }
+          age=$(( ($(date +%s) - updated) / 60 ))
+          echo "Live feeds.json is $age min old"
+          if [ "$age" -le "$MAX_AGE_MIN" ]; then exit 0; fi
+          git fetch -q origin main
+          last=$(git log -1 --format=%ct origin/main)
+          if [ $(( $(date +%s) - last )) -lt 900 ]; then
+            echo "::error::Live site is $age min old; the last commit is under 15 min old, so no new redeploy commit yet"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B main origin/main
+          git commit -q --allow-empty -m "Redeploy: live site was $age min old"
+          git push -q origin main
+          echo "::error::Live site was $age min old; pushed an empty commit so the next run deploys a new version"
+          exit 1
