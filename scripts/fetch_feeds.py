@@ -154,8 +154,36 @@ def text_of(el, *names):
     return ""
 
 
-def parse_feed(data):
-    """Return list of dicts: title, link, date, desc, img."""
+def slug_title(link):
+    """A stand-in title from the link's last part, e.g. ".../weihnachtsapero/" -> "Weihnachtsapero"."""
+    slug = urllib.parse.unquote(link.rstrip("/").rsplit("/", 1)[-1])
+    return slug.replace("-", " ").strip().capitalize()
+
+
+def pick_media(it):
+    """The item's media:content picture; of several sizes (the Guardian sends 140, 460 and 700 px),
+    the smallest at least 300 px wide, which is sharp enough for the thumbnail and still light."""
+    sized = []
+    for m in it.findall(MEDIA_NS + "content"):
+        if m.get("url") and "image" in (m.get("type") or m.get("medium") or "image"):
+            try:
+                w = int(m.get("width") or 0)
+            except ValueError:
+                w = 0
+            sized.append((w, m.get("url")))
+    if not sized:
+        return ""
+    big = sorted(s for s in sized if s[0] >= 300)
+    return big[0][1] if big else max(sized)[1]
+
+
+def parse_feed(data, plain=False):
+    """Return list of dicts: title, link, date, desc, img.
+
+    plain: also read a plain sitemap (no Google News entries), for a site with no feed at all
+    (Betty Bossi). Its entries have only a link, a change date and a picture; the title is
+    taken from the link here and from the article page later (see add_page_titles).
+    """
     try:
         root = ET.fromstring(data)
     except ET.ParseError:
@@ -176,9 +204,18 @@ def parse_feed(data):
         # a Google News sitemap: sites without RSS often still publish one for Google
         for it in root.findall(SITEMAP_NS + "url"):
             news = it.find(NEWS_NS + "news")
-            if news is None:
-                continue
             img = it.find(f"{IMAGE_NS}image/{IMAGE_NS}loc")
+            if news is None:
+                if plain:
+                    link = html.unescape(text_of(it, SITEMAP_NS + "loc"))
+                    items.append({
+                        "title": slug_title(link),
+                        "link": link,
+                        "date": parse_date(text_of(it, SITEMAP_NS + "lastmod")),
+                        "desc": "",
+                        "img": (img.text or "").strip() if img is not None else "",
+                    })
+                continue
             items.append({
                 "title": clean_text(text_of(news, NEWS_NS + "title")).replace('\\"', '"'),
                 "link": html.unescape(text_of(it, SITEMAP_NS + "loc")),
@@ -196,11 +233,11 @@ def parse_feed(data):
             if enc is not None and "image" in (enc.get("type") or "image"):
                 img = enc.get("url") or ""
             if not img:
-                for tag in (MEDIA_NS + "content", MEDIA_NS + "thumbnail"):
-                    m = it.find(tag)
-                    if m is not None and m.get("url"):
-                        img = m.get("url")
-                        break
+                img = pick_media(it)
+            if not img:
+                m = it.find(MEDIA_NS + "thumbnail")
+                if m is not None and m.get("url"):
+                    img = m.get("url")
             if not img:
                 img = text_of(it, "image")
             if not img:
@@ -226,7 +263,7 @@ def parse_feed(data):
     return [i for i in items if i["title"] and i["link"]]
 
 
-def fetch_feed(attempts, only=None, limit=MAX_PER_SOURCE, fresh_hours=None, skipped=None):
+def fetch_feed(attempts, only=None, limit=MAX_PER_SOURCE, fresh_hours=None, skipped=None, plain=False):
     """Try each (via, url) in turn; return (via, items) or raise the last error.
 
     only: for a site-wide feed, keep just links containing one of these, e.g. ".../news/".
@@ -237,7 +274,7 @@ def fetch_feed(attempts, only=None, limit=MAX_PER_SOURCE, fresh_hours=None, skip
     err = "empty"
     for n, (via, url) in enumerate(attempts):
         try:
-            items = parse_feed(download(url))
+            items = parse_feed(download(url), plain)
             if only:
                 items = [i for i in items if any(o in i["link"] for o in only)]
             if not items:
@@ -286,16 +323,25 @@ def collect(src):
     if src.get("fallback"):
         attempts.append(("google", google_news_url(src["fallback"], src.get("lang", "he"))))
     by_link, via, err, skipped = {}, "", "", []
+    # "img_sub": [regex, replacement] asks the site's image server for a smaller or larger copy,
+    # e.g. mako's "_a.jpg" (about 3 KB, too blurry for food pictures) -> "_c.jpg"
+    img_sub = src.get("img_sub")
+    skip = src.get("skip", [])   # links to leave out, e.g. a site's newsletter sign-up page
 
     def add(items, tags):
         for i in items:
+            if any(s in i["link"] for s in skip):
+                continue
             i["src"] = src["id"]
             i["img"] = thumb(i["img"])
+            if img_sub and i["img"]:
+                i["img"] = re.sub(img_sub[0], img_sub[1], i["img"])
             kept = by_link.setdefault(i["link"], i)
             kept.setdefault("tags", set()).update(tags)
 
     try:
-        via, items = fetch_feed(attempts, src.get("only"), src.get("max", MAX_PER_SOURCE), src.get("fresh_hours"), skipped)
+        via, items = fetch_feed(attempts, src.get("only"), src.get("max", MAX_PER_SOURCE), src.get("fresh_hours"), skipped,
+                                src.get("sitemap", False))
         add(items, src.get("tags", []) if via == "rss" else [])
     except Exception as e:  # noqa: BLE001
         err = str(e)
@@ -431,6 +477,40 @@ def add_page_images(items, prev_items):
             i["img"] = img
 
 
+PAGE_TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
+META_DESC = re.compile(r"""<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)""", re.I)
+
+
+def page_title(url):
+    """(title, summary) of an article page; the site name after " | " is dropped."""
+    try:
+        page = download(url)[:400_000].decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return "", ""
+    m, d = PAGE_TITLE.search(page), META_DESC.search(page)
+    title = clean_text(m.group(1)).split(" | ")[0].strip() if m else ""
+    return title, (clean_text(d.group(1))[:DESC_LEN] if d else "")
+
+
+def add_page_titles(items, prev_items):
+    """Real titles for a plain-sitemap source (Betty Bossi), read from the article pages.
+
+    A title found in an earlier run is reused from the published feeds.json, so each run
+    reads only the pages of new or newly changed articles.
+    """
+    known = {i["link"]: (i["title"], i.get("desc", "")) for i in prev_items if i["title"] != slug_title(i["link"])}
+    todo = []
+    for i in items:
+        if i["link"] in known:
+            i["title"], i["desc"] = known[i["link"]]
+        elif len(todo) < PAGE_IMG_MAX:
+            todo.append(i)
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for i, (title, desc) in zip(todo, ex.map(lambda i: page_title(i["link"]), todo)):
+            if title:
+                i["title"], i["desc"] = title, desc
+
+
 def load_previous():
     """Articles of the previous published run."""
     try:
@@ -457,7 +537,8 @@ def main():
         results = list(ex.map(collect, cfg["sources"]))
     undated = [i for _, _, its in results for i in its if not i["date"]]
     page_img = {s["id"] for s in cfg["sources"] if s.get("page_img")}
-    need_prev = undated or page_img or any(not st["ok"] for _, st, _ in results)
+    sitemap = {s["id"] for s in cfg["sources"] if s.get("sitemap")}
+    need_prev = undated or page_img or sitemap or any(not st["ok"] for _, st, _ in results)
     prev_items = load_previous() if need_prev else []
     previous = recent_by_source(prev_items)
     # Some feeds (e.g. formula1.com) give no dates: use the time an article was first seen,
@@ -470,6 +551,7 @@ def main():
     match_of = {s["id"] for s in cfg["sources"] if s.get("match")}
     tab_rx = {c["id"]: re.compile("|".join(keyword_pattern(k) for k in c["kw"])) for c in cfg["categories"] if c.get("kw")}
     add_page_images([i for sid, _, its in results if sid in page_img for i in its], prev_items)
+    add_page_titles([i for sid, _, its in results if sid in sitemap for i in its], prev_items)
     status, items, seen = {}, [], {}
     for sid, st, its in results:
         if sid in match_of and st["ok"]:

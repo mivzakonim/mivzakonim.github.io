@@ -74,6 +74,16 @@
        "kw": ["תיאטרון", "הצגה", "הצגת", "=ספר", "ספרים", "הספר", "בספר", "סופר", "סופרת", "משורר*", "מחזה", "במה", "אופרה", "בלט", "מחול", "תערוכה", "מוזיאון", "אמנות", "סטנדאפ", "סטנד-אפ", "theater", "theatre", "book", "books", "novel*", "author*", "writer*", "poet*", "opera", "ballet", "exhibition*", "museum*", "art", "artist*", "stand-up", "comedian*"]},
       {"id": "other", "name": "אחר", "name_en": "Other"}
     ]},
+    {"id": "food",    "name": "אוכל", "name_en": "Food", "subs": [
+      {"id": "healthy", "name": "אוכל בריא", "name_en": "Healthy",
+       "kw": ["בריא", "בריאה", "בריאים", "בריאות", "טבעוני*", "צמחוני*", "ללא גלוטן", "ללא סוכר", "דל קלוריות", "דלת קלוריות", "דל פחמימות", "דלת פחמימות", "קטוגני*", "קינואה", "סלט", "סלטים", "חלבון", "עשיר בחלבון", "תזונה", "תזונאי*", "דיאט*", "ירקות", "קטניות", "עדשים",
+              "healthy", "healthier", "vegan", "vegetarian", "plant-based", "gluten-free", "sugar-free", "low-carb", "low carb", "low-calorie", "keto", "high-protein", "protein", "salad*", "nutrition*", "diet*", "Mediterranean", "lentil*", "quinoa",
+              "gesund*", "vegan*", "vegetarisch*", "glutenfrei*", "zuckerfrei*", "Salat*", "Ernährung*", "eiweissreich*", "proteinreich*", "kalorienarm*", "Gemüse*"]},
+      {"id": "desserts", "name": "קינוחים ואפייה", "name_en": "Desserts & baking",
+       "kw": ["עוגה", "עוגת", "עוגות", "עוגיות", "עוגיית", "קינוח*", "אפייה", "אפיה", "מאפה", "מאפים", "שוקולד", "בראוניז", "טארט", "פאי", "סופגני*", "לחם", "חלה", "חלות", "גלידה",
+              "cake*", "cookie*", "dessert*", "baking", "bake", "brownie*", "pie", "tart*", "chocolate", "bread", "muffin*", "pastry", "ice cream",
+              "Kuchen", "Torte*", "Guetzli", "Plätzchen", "Dessert*", "backen", "Gebäck", "Brot", "Schokolade*", "Zopf"]}
+    ]},
     {"id": "world",   "name": "בעולם", "name_en": "World"}
   ],
   "sources": [
@@ -195,6 +205,34 @@
     {"id": "jpost-sport", "name": "Jerusalem Post",    "cat": "sport",   "ui": "en", "lang": "en", "url": "https://www.jpost.com/rss/rssfeedssports.aspx", "fallback": ""},
     {"id": "globes-en",   "name": "Globes",            "cat": "economy", "ui": "en", "lang": "en", "url": "https://en.globes.co.il/WebService/Rss/RssFeeder.asmx/FeederNode?iID=1725", "fallback": "en.globes.co.il"},
     {"id": "ctech",       "name": "CTech",             "cat": "tech",    "ui": "en", "lang": "en", "url": "", "fallback": "calcalistech.com"},
-    {"id": "jpost-culture", "name": "Jerusalem Post",  "cat": "culture", "ui": "en", "lang": "en", "url": "https://www.jpost.com/rss/rssfeedsculture.aspx", "fallback": ""}
+    {"id": "jpost-culture", "name": "Jerusalem Post",  "cat": "culture", "ui": "en", "lang": "en", "url": "https://www.jpost.com/rss/rssfeedsculture.aspx", "fallback": ""},
+
+    {"id": "walla-food",  "name": "וואלה אוכל", "name_en": "Walla Food", "cat": "food", "url": "https://rss.walla.co.il/feed/1132", "fallback": "",
+     "feeds": [{"tags": [], "url": "https://rss.walla.co.il/feed/905"}]},
+    {"id": "mako-food",   "name": "mako אוכל", "name_en": "mako Food", "cat": "food", "url": "https://rcs.mako.co.il/rss/food-recipes.xml", "fallback": "",
+     "feeds": [{"tags": [], "url": "https://rcs.mako.co.il/rss/food-cooking_magazine.xml"}], "img_sub": ["_a\\.jpg$", "_c.jpg"]},
+    {"id": "ynet-food",   "name": "ynet אוכל", "name_en": "ynet Food", "cat": "food", "url": "https://www.ynet.co.il/Integration/StoryRss975.xml", "fallback": ""},
+    {"id": "haaretz-food", "name": "הארץ אוכל", "name_en": "Haaretz Food", "cat": "food", "url": "https://www.haaretz.co.il/srv/%D7%90%D7%95%D7%9B%D7%9C--%D7%94%D7%90%D7%A8%D7%A5-rss", "fallback": "",
+     "max": 30, "img_sub": ["width=\\d+&height=\\d+", "width=400&height=300"]},
+    {"id": "foody",       "name": "פודי", "name_en": "Foody", "cat": "food", "url": "https://foody.co.il/feed/", "fallback": "", "page_img": true},
+    {"id": "krutit",      "name": "קרוטית", "name_en": "Krutit", "cat": "food", "url": "https://www.krutit.co.il/feed/", "fallback": "",
+     "img_sub": ["^https://(www\\.krutit\\.co\\.il/wp-content/uploads/[^?]+)$", "https://i0.wp.com/\\1?w=300"]},
+    {"id": "heninthekitchen", "name": "חן במטבח", "name_en": "Hen in the Kitchen", "cat": "food", "url": "https://heninthekitchen.com/feed/", "fallback": "", "page_img": true},
+
+    {"id": "bbcgoodfood", "name": "BBC Good Food", "cat": "food", "ui": "en", "lang": "en", "url": "https://www.bbcgoodfood.com/feed", "fallback": "",
+     "img_sub": ["^(https://images\\.production\\.immediate\\.co\\.uk/[^?]+).*$", "\\1?quality=90&resize=300,200"]},
+    {"id": "eatingwell",  "name": "EatingWell", "cat": "food", "ui": "en", "lang": "en", "url": "https://www.eatingwell.com/google-news-sitemap.xml", "fallback": "", "tags": ["healthy"]},
+    {"id": "allrecipes",  "name": "Allrecipes", "cat": "food", "ui": "en", "lang": "en", "url": "https://www.allrecipes.com/google-news-sitemap.xml", "fallback": "", "max": 25},
+    {"id": "thekitchn",   "name": "The Kitchn", "cat": "food", "ui": "en", "lang": "en", "url": "https://www.thekitchn.com/main.rss", "fallback": "",
+     "img_sub": ["/image/upload/(?!w_)", "/image/upload/w_300,c_limit/"]},
+    {"id": "skinnytaste", "name": "Skinnytaste", "cat": "food", "ui": "en", "lang": "en", "url": "https://www.skinnytaste.com/feed/", "fallback": "", "tags": ["healthy"],
+     "img_sub": ["^https://(www\\.skinnytaste\\.com/wp-content/uploads/[^?]+)$", "https://i0.wp.com/\\1?w=300"]},
+    {"id": "recipetineats", "name": "RecipeTin Eats", "cat": "food", "ui": "en", "lang": "en", "url": "https://www.recipetineats.com/feed/", "fallback": "",
+     "img_sub": ["^(https://www\\.recipetineats\\.com/tachyon/[^?]+)$", "\\1?w=300"]},
+    {"id": "wellplated",  "name": "Well Plated", "cat": "food", "ui": "en", "lang": "en", "url": "https://www.wellplated.com/feed/", "fallback": "", "tags": ["healthy"],
+     "img_sub": ["^https://(www\\.wellplated\\.com/wp-content/uploads/[^?]+)$", "https://i0.wp.com/\\1?w=300"]},
+    {"id": "guardian-food", "name": "The Guardian Food", "cat": "food", "ui": "en", "lang": "en", "url": "https://www.theguardian.com/food/rss", "fallback": "", "max": 25},
+    {"id": "bettybossi",  "name": "Betty Bossi", "cat": "food", "ui": "en", "lang": "de", "url": "https://www.bettybossi.ch/sitemap-article-de.xml", "fallback": "",
+     "sitemap": true, "max": 15, "skip": ["/newsletter/"], "img_sub": ["-FWEBP-S\\d+", "-FWEBP-S400"]}
   ]
 }
