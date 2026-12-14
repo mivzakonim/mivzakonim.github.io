@@ -551,6 +551,12 @@ def main():
     match_of = {s["id"] for s in cfg["sources"] if s.get("match")}
     tab_rx = {c["id"]: re.compile("|".join(keyword_pattern(k) for k in c["kw"])) for c in cfg["categories"] if c.get("kw")}
     add_page_images([i for sid, _, its in results if sid in page_img for i in its], prev_items)
+    # a picture read from the article page gets the source's "img_sub" too (e.g. LECKER's 1600px og:image)
+    img_sub = {s["id"]: s["img_sub"] for s in cfg["sources"] if s.get("page_img") and s.get("img_sub")}
+    for sid, _, its in results:
+        for i in its if sid in img_sub else []:
+            if i["img"]:
+                i["img"] = re.sub(img_sub[sid][0], img_sub[sid][1], i["img"])
     add_page_titles([i for sid, _, its in results if sid in sitemap for i in its], prev_items)
     status, items, seen = {}, [], {}
     for sid, st, its in results:

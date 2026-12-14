@@ -233,6 +233,12 @@
      "img_sub": ["^https://(www\\.wellplated\\.com/wp-content/uploads/[^?]+)$", "https://i0.wp.com/\\1?w=300"]},
     {"id": "guardian-food", "name": "The Guardian Food", "cat": "food", "ui": "en", "lang": "en", "url": "https://www.theguardian.com/food/rss", "fallback": "", "max": 25},
     {"id": "bettybossi",  "name": "Betty Bossi", "cat": "food", "ui": "en", "lang": "de", "url": "https://www.bettybossi.ch/sitemap-article-de.xml", "fallback": "",
-     "sitemap": true, "max": 15, "skip": ["/newsletter/"], "img_sub": ["-FWEBP-S\\d+", "-FWEBP-S400"]}
+     "sitemap": true, "max": 15, "skip": ["/newsletter/"], "img_sub": ["-FWEBP-S\\d+", "-FWEBP-S400"]},
+    {"id": "essen-trinken", "name": "Essen & Trinken", "cat": "food", "ui": "en", "lang": "de", "url": "https://www.essen-und-trinken.de/feed/rss/", "fallback": "", "max": 20},
+    {"id": "kitchenstories", "name": "Kitchen Stories", "cat": "food", "ui": "en", "lang": "de", "url": "https://www.kitchenstories.com/feed", "fallback": "", "max": 15,
+     "img_sub": ["w=\\d+&h=\\d+", "w=300&h=225"]},
+    {"id": "utopia-food", "name": "Utopia Ernährung", "name_en": "Utopia (nutrition)", "cat": "food", "ui": "en", "lang": "de", "url": "https://utopia.de/ernaehrung/feed/", "fallback": "", "tags": ["healthy"]},
+    {"id": "lecker", "name": "LECKER", "cat": "food", "ui": "en", "lang": "de", "url": "https://www.lecker.de/googlenews.xml", "fallback": "", "page_img": true,
+     "img_sub": [",w=\\d+,", ",w=320,"]}
   ]
 }
